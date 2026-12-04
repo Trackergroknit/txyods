@@ -1,0 +1,36 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      window.__sparkflowMarketBootstrap = fetch('/api/market/bootstrap', {
+        cache: 'no-store', signal: AbortSignal.timeout(5000)
+      }).then(response => response.ok ? response.json() : null).catch(() => null);
+      window.__sparkflowNewsPrepared = fetch('/api/news-feed/prepared', {
+        cache: 'no-store', signal: AbortSignal.timeout(5000)
+      }).then(response => response.ok && response.status !== 204 ? response.json() : null).catch(() => null);
+      window.__sparkflowTerminalBootstrap = fetch('/api/global-macro/bootstrap', {
+        cache: 'no-store', signal: AbortSignal.timeout(2500)
+      }).then(response => response.ok ? response.json() : null).catch(() => null);
+    </script>
+    <link rel="preload" href="/textures/earth-day.jpg" as="image" />
+    <link rel="preload" href="/data/world-countries-50m.json" as="fetch" crossorigin />
+    <link rel="icon" type="image/png" href="/brand/lumenary-mark-v2-transparent.png" />
+    <link rel="apple-touch-icon" href="/brand/lumenary-mark-v2-transparent.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Keep the same four font families without blocking startup on the external stylesheet. -->
+    <link rel="stylesheet" media="print" fetchpriority="high" onload="this.onload=null;this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" />
+    <link rel="preconnect" href="https://s3.tradingview.com" crossorigin />
+    <link rel="preconnect" href="https://www.tradingview.com" crossorigin />
+    <title>SparkFlow</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

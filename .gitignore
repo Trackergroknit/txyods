@@ -1,0 +1,32 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+node_modules
+dist
+.vite
+*.log
+*.local
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+node_modules/.tmp
+.sparkflow/
+UserData/
+services/vibe-trading/.venv/
+services/daily-stock-analysis/.venv/
+services/daily-digests/.venv/
+services/vibe-trading/agent/.env
+services/vibe-trading/agent/.env.*.tmp
+services/vibe-trading/agent/runs/
+services/vibe-trading/agent/sessions/
+services/vibe-trading/agent/uploads/
+services/vibe-trading/agent/.ui_runtime/
+SparkFlow-main.zip
+SparkFlow-main/
+tmp/
+test-results/
+playwright-report/
+output/
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*

@@ -1,0 +1,2551 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="全天候修复 全球多资产动态再平衡投研平台" />
+    <title>全天候修复｜动态再平衡平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+              mono: ['JetBrains Mono', 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'monospace'],
+            },
+            boxShadow: {
+              glow: '0 0 36px rgba(185, 255, 220, 0.22), inset 0 1px 0 rgba(255,255,255,0.08)',
+              panel: '0 24px 80px rgba(0,0,0,0.6)',
+            },
+            colors: {
+              blue: {
+                50: '#effdf6',
+                100: '#d9fae9',
+                200: '#b9ffdc',
+                300: '#9af0ca',
+                400: '#72d9b0',
+                500: '#42b98d',
+                600: '#2e986f',
+                700: '#237759',
+                800: '#1e5f49',
+                900: '#194d3d',
+                950: '#0a2d23',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+        transition-duration: 500ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      html,
+      body {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar,
+      *::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 44% 9%, rgba(185, 255, 220, 0.16), transparent 30rem),
+          radial-gradient(circle at 82% 24%, rgba(138, 215, 255, 0.10), transparent 30rem),
+          radial-gradient(circle at 24% 72%, rgba(243, 214, 160, 0.035), transparent 28rem),
+          linear-gradient(180deg, #040505 0%, #000 48%, #020706 100%);
+      }
+
+      .grid-noise {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.12));
+      }
+
+      .glass {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      .glass:hover,
+      .glass:focus-within {
+        border-color: rgba(185, 255, 220, 0.38);
+        box-shadow: 0 0 36px rgba(185, 255, 220, 0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+
+      .input-field {
+        appearance: textfield;
+      }
+
+      .input-field::-webkit-outer-spin-button,
+      .input-field::-webkit-inner-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+
+      .result-enter {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+
+      .result-enter-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .mode-toggle[data-mode="full"] .toggle-knob {
+        transform: translateX(100%);
+      }
+
+      .mode-toggle[data-mode="full"] {
+        border-color: rgba(185, 255, 220, 0.46);
+      }
+
+    </style>
+  </head>
+  <body class="overflow-x-hidden bg-black text-white antialiased">
+    <div class="grid-noise pointer-events-none fixed inset-0 z-0 opacity-60"></div>
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-blue-400/60 to-transparent"></div>
+
+    <main class="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-5 py-8 sm:px-8 lg:px-10">
+      <header class="mb-8 flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-4xl">
+          <div class="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-blue-300/90">
+            <span class="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_18px_rgba(185,255,220,0.72)]"></span>
+            全天候修复
+          </div>
+          <h1 class="bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-4xl font-black leading-tight text-transparent sm:text-5xl lg:text-7xl">
+            越复杂的市场，越需要克制的算法。
+          </h1>
+        </div>
+      </header>
+
+      <section class="grid flex-1 gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <section class="glass rounded-lg p-5 sm:p-6">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.22em] text-blue-300">参数录入</p>
+              <h2 class="mt-2 text-2xl font-semibold text-white">当前持仓与现金流</h2>
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-gray-400">一期版本</div>
+          </div>
+
+          <form id="rebalance-form" class="space-y-4">
+            <div id="asset-inputs" class="space-y-3"></div>
+
+            <section class="rounded-lg border border-white/10 bg-black/30 p-4">
+              <div class="mb-4 flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-gray-200">投资风格</p>
+                  <p id="strategy-copy" class="mt-1 text-sm text-gray-500">标准全天候配置，均衡进攻与防守</p>
+                </div>
+                <span id="strategy-sum" class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-gray-400">合计 100%</span>
+              </div>
+              <div id="strategy-options" class="grid gap-2 sm:grid-cols-2"></div>
+              <div id="custom-targets" class="mt-4 hidden rounded-lg border border-blue-400/20 bg-blue-500/[0.05] p-3"></div>
+            </section>
+
+            <label class="block rounded-lg border border-white/10 bg-black/30 p-4 hover:border-blue-500/50 hover:bg-blue-500/[0.04]">
+              <span class="mb-3 flex items-center justify-between gap-3">
+                <span class="text-sm font-medium text-gray-200">本月新增定投现金</span>
+                <span class="font-mono text-xs text-blue-300">新增资金</span>
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-lg text-gray-500">¥</span>
+                <input
+                  id="cash"
+                  class="input-field w-full bg-transparent font-mono text-2xl font-semibold text-white outline-none placeholder:text-gray-700"
+                  type="number"
+                  min="0"
+                  step="10"
+                  value="5000"
+                />
+              </div>
+            </label>
+
+            <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+              <div class="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-gray-200">再平衡模式</p>
+                  <p id="mode-copy" class="mt-1 text-sm text-gray-500">智能定投补仓，只买不卖</p>
+                </div>
+                <button
+                  id="mode-toggle"
+                  type="button"
+                  data-mode="smart"
+                  class="mode-toggle relative h-11 w-24 rounded-full border border-white/10 bg-white/[0.04] p-1 shadow-inner"
+                  aria-label="切换再平衡模式"
+                >
+                  <span class="toggle-knob block h-9 w-11 rounded-full bg-gradient-to-br from-white to-gray-500 shadow-[0_0_28px_rgba(255,255,255,0.22)]"></span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="group relative w-full overflow-hidden rounded-lg border border-blue-400/40 bg-blue-500 px-5 py-5 font-mono text-sm font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_36px_rgba(185,255,220,0.28)] hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:text-black hover:shadow-[0_0_52px_rgba(185,255,220,0.34)]"
+            >
+              <span class="relative z-10">开始计算</span>
+              <span class="absolute inset-0 translate-x-[-120%] bg-gradient-to-r from-transparent via-white/50 to-transparent group-hover:translate-x-[120%]"></span>
+            </button>
+          </form>
+        </section>
+
+        <section class="glass flex min-h-[620px] flex-col rounded-lg p-5 sm:p-6">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.22em] text-blue-300">交易账单</p>
+              <h2 class="mt-2 text-2xl font-semibold text-white">交易指令账单</h2>
+            </div>
+            <div id="portfolio-total" class="text-right font-mono">
+              <p class="text-xs uppercase tracking-[0.18em] text-gray-500">总资产</p>
+              <p class="mt-1 text-lg text-gray-300">--</p>
+            </div>
+          </div>
+
+          <div id="empty-state" class="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-white/10 bg-black/25 px-6 text-center">
+            <div class="mb-6 h-20 w-20 rounded-full border border-blue-300/25 bg-blue-400/10 shadow-[0_0_46px_rgba(185,255,220,0.16)]"></div>
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-gray-500">等待输入持仓数据</p>
+            <p class="mt-3 max-w-md text-sm leading-6 text-gray-400">
+              输入当前基金市值与新增现金后，系统会生成买入或卖出的再平衡指令。
+            </p>
+          </div>
+
+          <div id="result-panel" class="hidden flex-1 flex-col gap-4 result-enter">
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                <p class="font-mono text-xs uppercase tracking-[0.14em] text-gray-500">模式</p>
+                <p id="summary-mode" class="mt-2 text-sm font-semibold text-white">--</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                <p class="font-mono text-xs uppercase tracking-[0.14em] text-gray-500">新增现金</p>
+                <p id="summary-cash" class="mt-2 font-mono text-sm font-semibold text-white">--</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+                <p class="font-mono text-xs uppercase tracking-[0.14em] text-gray-500">最大偏离</p>
+                <p id="summary-drift" class="mt-2 font-mono text-sm font-semibold text-white">--</p>
+              </div>
+            </div>
+
+            <div id="trade-list" class="space-y-3"></div>
+
+            <div class="mt-auto rounded-lg border border-blue-400/20 bg-blue-500/[0.06] p-4">
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-blue-200">目标资产配置</p>
+              <div id="target-bars" class="mt-4 space-y-3"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="glass mt-6 rounded-lg p-5 sm:p-6">
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-blue-200">Vibe-Trading 深度研究</p>
+            <h2 class="mt-2 text-2xl font-semibold text-white">专业 ETF 组合审查智能体</h2>
+            <p id="ai-config-summary" class="mt-2 max-w-5xl text-sm leading-6 text-gray-400">
+              仅将当前持仓与目标比例交给 Vibe-Trading；行情、新闻、研报与历史回测由研究智能体自行获取。
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-3">
+            <button
+              id="ai-run-button"
+              type="button"
+              class="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-4 py-3 font-mono text-xs font-bold text-emerald-100 hover:-translate-y-0.5 hover:bg-emerald-500 hover:text-white"
+            >
+              交给 Vibe-Trading 分析
+            </button>
+            <button
+              id="ai-apply-targets-button"
+              type="button"
+              class="hidden rounded-lg border border-blue-300/40 bg-blue-400/15 px-4 py-3 font-mono text-xs font-bold text-blue-100 hover:-translate-y-0.5 hover:bg-blue-400 hover:text-black"
+            >
+              一键导入 Vibe 建议并重新计算
+            </button>
+          </div>
+        </div>
+        <div id="ai-output" class="mt-5 hidden max-h-[520px] overflow-auto rounded-lg border border-white/10 bg-black/40 p-4 text-sm leading-7 text-gray-200"></div>
+      </section>
+
+      <section class="glass mt-6 rounded-lg p-5 sm:p-6">
+        <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-blue-300">历史回测</p>
+            <h2 class="mt-2 text-2xl font-semibold text-white">使用真实 ETF 历史数据回测长期定投</h2>
+            <p class="mt-2 max-w-3xl text-sm leading-6 text-gray-400">
+              使用公开月度复权价格，按月投入并每月校准目标比例，展示累计投入、策略资产曲线与关键压力事件。
+            </p>
+          </div>
+          <button
+            id="run-backtest"
+            type="button"
+            class="rounded-lg border border-blue-400/40 bg-blue-500/20 px-5 py-3 font-mono text-xs font-bold tracking-[0.18em] text-blue-100 hover:-translate-y-0.5 hover:bg-blue-500 hover:text-white hover:shadow-[0_0_36px_rgba(59,130,246,0.35)]"
+          >
+            运行回测
+          </button>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-[320px_1fr]">
+          <div class="space-y-3">
+            <label class="block rounded-lg border border-white/10 bg-black/30 p-4">
+              <span class="mb-3 flex items-center justify-between gap-3">
+                <span class="text-sm font-medium text-gray-200">初始投入</span>
+                <span class="font-mono text-xs text-gray-500">最早共同月</span>
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-lg text-gray-500">¥</span>
+                <input id="backtest-initial" class="input-field w-full bg-transparent font-mono text-2xl font-semibold text-white outline-none" type="number" min="0" step="1000" value="100000" />
+              </div>
+            </label>
+
+            <label class="block rounded-lg border border-white/10 bg-black/30 p-4">
+              <span class="mb-3 flex items-center justify-between gap-3">
+                <span class="text-sm font-medium text-gray-200">每月定投</span>
+                <span class="font-mono text-xs text-gray-500">月末执行</span>
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-lg text-gray-500">¥</span>
+                <input id="backtest-monthly" class="input-field w-full bg-transparent font-mono text-2xl font-semibold text-white outline-none" type="number" min="0" step="100" value="5000" />
+              </div>
+            </label>
+
+            <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-gray-500">数据说明</p>
+              <p id="backtest-note" class="mt-3 text-sm leading-6 text-gray-400">
+                当前版本使用 SPY、QQQ、TLT、GLD 作为资产代理。最早可回测日期由四个 ETF 的共同历史数据决定。
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-white/10 bg-black/30 p-4">
+            <div id="backtest-metrics" class="mb-4 grid gap-3 sm:grid-cols-4">
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+                <p class="font-mono text-xs text-gray-500">最终资产</p>
+                <p class="mt-2 font-mono text-lg font-semibold text-white">--</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+                <p class="font-mono text-xs text-gray-500">累计投入</p>
+                <p class="mt-2 font-mono text-lg font-semibold text-white">--</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+                <p class="font-mono text-xs text-gray-500">总收益率</p>
+                <p class="mt-2 font-mono text-lg font-semibold text-white">--</p>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+                <p class="font-mono text-xs text-gray-500">最大回撤</p>
+                <p class="mt-2 font-mono text-lg font-semibold text-white">--</p>
+              </div>
+            </div>
+            <div class="relative h-[360px] overflow-hidden rounded-lg border border-white/10 bg-black/40">
+              <canvas id="backtest-chart" class="h-full w-full cursor-crosshair"></canvas>
+              <div id="backtest-tooltip" class="pointer-events-none absolute hidden rounded-lg border border-white/10 bg-black/90 px-3 py-2 font-mono text-xs leading-5 text-gray-200 shadow-2xl"></div>
+              <div id="backtest-empty" class="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-gray-500">
+                点击“运行回测”生成累计投入与策略资产曲线
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-lg border border-white/10 bg-black/30 p-4">
+          <div class="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-blue-300">真实行情 K 线</p>
+              <h3 id="candle-title" class="mt-1 text-lg font-semibold text-white">标普500基金 · SPY</h3>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div id="candle-asset-tabs" class="grid grid-cols-2 gap-2 sm:flex">
+                <button type="button" data-asset="sp500" class="candle-asset rounded-lg border border-blue-400/50 bg-blue-500/20 px-3 py-2 font-mono text-xs text-blue-100">SPY</button>
+                <button type="button" data-asset="nasdaq" class="candle-asset rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">QQQ</button>
+                <button type="button" data-asset="bond" class="candle-asset rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">TLT</button>
+                <button type="button" data-asset="gold" class="candle-asset rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">GLD</button>
+              </div>
+              <div id="candle-timeframe-tabs" class="grid grid-cols-4 gap-2">
+                <button type="button" data-timeframe="1d" class="candle-timeframe rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">日</button>
+                <button type="button" data-timeframe="1w" class="candle-timeframe rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">周</button>
+                <button type="button" data-timeframe="1mo" class="candle-timeframe rounded-lg border border-blue-400/50 bg-blue-500/20 px-3 py-2 font-mono text-xs text-blue-100">月</button>
+                <button type="button" data-timeframe="1y" class="candle-timeframe rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-xs text-gray-300">年</button>
+              </div>
+            </div>
+          </div>
+          <div class="relative h-[420px] overflow-hidden rounded-lg border border-white/10 bg-black/50">
+            <canvas id="candle-chart" class="h-full w-full cursor-crosshair"></canvas>
+            <div id="candle-tooltip" class="pointer-events-none absolute hidden rounded-lg border border-white/10 bg-black/90 px-3 py-2 font-mono text-xs leading-5 text-gray-200 shadow-2xl"></div>
+            <div id="candle-empty" class="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-gray-500">
+              正在读取真实 K 线行情...
+            </div>
+          </div>
+          <p id="candle-note" class="mt-3 text-sm leading-6 text-gray-400">
+            鼠标悬停查看 OHLC，滚轮缩放，按住拖拽平移。K线使用 ETF 代理的公开 OHLC 历史价格。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const assets = [
+        { id: "sp500", name: "标普500基金", ticker: "美国大盘", target: 0.45, defaultValue: 45000 },
+        { id: "nasdaq", name: "纳指基金", ticker: "美国科技", target: 0.25, defaultValue: 25000 },
+        { id: "bond", name: "国债基金", ticker: "长期债券", target: 0.2, defaultValue: 20000 },
+        { id: "gold", name: "黄金基金", ticker: "黄金资产", target: 0.1, defaultValue: 10000 },
+      ];
+
+      const strategyProfiles = {
+        preservation: {
+          name: "保守型",
+          badge: "降落伞策略",
+          description: "以国债为核心，优先控制波动和回撤",
+          targets: { sp500: 0.15, nasdaq: 0.05, bond: 0.65, gold: 0.15 },
+        },
+        balanced: {
+          name: "稳健型",
+          badge: "标准全天候",
+          description: "标准全天候配置，均衡进攻与防守",
+          targets: { sp500: 0.45, nasdaq: 0.25, bond: 0.2, gold: 0.1 },
+        },
+        alpha: {
+          name: "激进型",
+          badge: "动量进攻",
+          description: "提高权益和科技资产比例，追求更高弹性",
+          targets: { sp500: 0.4, nasdaq: 0.5, bond: 0, gold: 0.1 },
+        },
+        custom: {
+          name: "自定义",
+          badge: "手动调参",
+          description: "自由设置每类资产目标比例",
+          targets: { sp500: 0.45, nasdaq: 0.25, bond: 0.2, gold: 0.1 },
+        },
+      };
+
+      const currencyFormatter = new Intl.NumberFormat("zh-CN", {
+        style: "currency",
+        currency: "CNY",
+        maximumFractionDigits: 0,
+      });
+
+      const percentFormatter = new Intl.NumberFormat("zh-CN", {
+        style: "percent",
+        maximumFractionDigits: 1,
+      });
+
+      const form = document.getElementById("rebalance-form");
+      const assetInputs = document.getElementById("asset-inputs");
+      const cashInput = document.getElementById("cash");
+      const modeToggle = document.getElementById("mode-toggle");
+      const modeCopy = document.getElementById("mode-copy");
+      const emptyState = document.getElementById("empty-state");
+      const resultPanel = document.getElementById("result-panel");
+      const tradeList = document.getElementById("trade-list");
+      const targetBars = document.getElementById("target-bars");
+      const portfolioTotal = document.getElementById("portfolio-total");
+      const summaryMode = document.getElementById("summary-mode");
+      const summaryCash = document.getElementById("summary-cash");
+      const summaryDrift = document.getElementById("summary-drift");
+      const strategyOptions = document.getElementById("strategy-options");
+      const strategyCopy = document.getElementById("strategy-copy");
+      const strategySum = document.getElementById("strategy-sum");
+      const customTargets = document.getElementById("custom-targets");
+      const runBacktestButton = document.getElementById("run-backtest");
+      const backtestInitialInput = document.getElementById("backtest-initial");
+      const backtestMonthlyInput = document.getElementById("backtest-monthly");
+      const backtestMetrics = document.getElementById("backtest-metrics");
+      const backtestChart = document.getElementById("backtest-chart");
+      const backtestTooltip = document.getElementById("backtest-tooltip");
+      const backtestEmpty = document.getElementById("backtest-empty");
+      const backtestNote = document.getElementById("backtest-note");
+      const aiRunButton = document.getElementById("ai-run-button");
+      const aiApplyTargetsButton = document.getElementById("ai-apply-targets-button");
+      const aiOutput = document.getElementById("ai-output");
+      const aiConfigSummary = document.getElementById("ai-config-summary");
+      const candleChart = document.getElementById("candle-chart");
+      const candleEmpty = document.getElementById("candle-empty");
+      const candleTooltip = document.getElementById("candle-tooltip");
+      const candleNote = document.getElementById("candle-note");
+      const candleTitle = document.getElementById("candle-title");
+      const candleAssetTabs = document.getElementById("candle-asset-tabs");
+      const candleTimeframeTabs = document.getElementById("candle-timeframe-tabs");
+
+      let mode = "smart";
+      let strategy = "balanced";
+      let backtestSeries = [];
+      let backtestHoverIndex = null;
+      let candleAsset = "sp500";
+      let candleTimeframe = "1mo";
+      let candlePayload = null;
+      let candleVisibleCount = 120;
+      let candleEndIndex = null;
+      let candleHoverIndex = null;
+      let candleDragStart = null;
+      let latestBacktestPayload = null;
+      let latestAiSuggestedTargets = null;
+      let activeVibeResearch = null;
+      let aiAssistEnabled = false;
+      let latestMarketContext = null;
+      const integrationStorageKey = "sparkflow.integrations.v1";
+      const vibeRunStorageKey = "sparkflow.allweather.vibe-run.v1";
+      const defaultAiPrompt = `# 研究任务
+你是 Vibe-Trading 的多资产组合研究员。请站在价值投资和长期资产配置角度，审查用户当前的标普500、纳指、长期国债和黄金持仓。
+
+# 必须由你自行完成的研究
+不要等待应用提供行情、新闻、研报或回测结果。请主动调用可用工具：
+1. 获取 SPY、QQQ、TLT、GLD 的最新可信行情、估值背景、阶段涨跌幅和相对历史高点回撤。
+2. 汇总近期重要市场新闻、资金风向、利率与通胀背景，并标明数据日期和来源。
+3. 对当前比例与候选比例进行必要的历史回测或情景压力测试，比较收益、波动和最大回撤。
+4. 数据不足或来源冲突时明确降低置信度，不要假装掌握实时数据。
+
+# 必须回答的问题
+1. 当前持仓结构是否合理，主要优点和风险是什么？
+2. 现在是否需要动态再平衡，还是只用新增现金纠偏？
+3. 标普500、纳指、长期国债、黄金的目标比例是否需要调整？
+4. 当前是否值得卖出部分长期国债或黄金，抄底纳指或标普？分别回答纳指和标普，不要混为一谈。
+5. 从巴菲特、芒格、段永平式价值投资角度，当前价格、安全边际和机会成本是否支持行动？
+6. 给出未来 1-3 个月可执行方案：现在做什么、分几次、每次条件、停止条件和复查触发点。
+7. 本次操作应该使用“再平衡模式（允许卖出并重新分配现有资产）”，还是“只买不卖模式（仅用新增现金补足低配资产）”？必须二选一，并说明选择依据。
+
+# 风险约束
+- 不得仅凭短期跌幅建议抄底，必须结合估值、安全边际、盈利质量和资金机会成本。
+- 不得建议把债券和黄金全部卖光；任何防守资产转出都要说明保留底线。
+- 若证据不足，默认维持或只用新增现金，不进行激进调仓。
+- 这是研究和教育用途分析，不构成投资建议。
+
+# 输出格式与严格顺序
+回答开头必须先给操作结论，分析理由放在后面。禁止在操作结论前输出背景、推理过程或“现在开始编写报告”等过渡语。
+
+第一行必须单独输出以下机器可读 JSON，不要放进代码块：
+SUGGESTED_TARGETS_JSON {"sp500":45,"nasdaq":25,"bond":20,"gold":10,"action":"维持不变","executionMode":"smart","confidence":"中"}
+
+JSON 后紧接着输出：
+建议比例：标普500 45%｜纳指 25%｜长期国债 20%｜黄金 10%
+再平衡模式：关闭（只买不卖）
+
+四个资产比例必须是 0-100 的非负整数，禁止小数，并且合计必须严格等于 100。executionMode 只能二选一：选择“只买不卖模式”时写 smart，并显示“再平衡模式：关闭”；选择“再平衡模式”时写 full，并显示“再平衡模式：开启”。不得省略或填写其他值。
+
+完成上述操作结论后，再给“结论摘要”和分析理由。分析部分包含一张表格，列为：资产、当前金额、当前占比、当前目标、建议目标、动作、理由。随后给“价值投资点评”“是否卖出债券/黄金抄底”“执行计划”“证据与风险”。
+
+结束回答前必须自检：第一行 JSON 可解析、四个比例均为整数、合计为 100，且再平衡模式文字与 executionMode 一致。`;
+      const candleCache = new Map();
+      const candleAssets = {
+        sp500: { label: "标普500基金", ticker: "SPY" },
+        nasdaq: { label: "纳指基金", ticker: "QQQ" },
+        bond: { label: "长期国债基金", ticker: "TLT" },
+        gold: { label: "黄金资产", ticker: "GLD" },
+      };
+      const timeframeLabels = {
+        "1d": "日线",
+        "1w": "周线",
+        "1mo": "月线",
+        "1y": "年线",
+      };
+
+      function formatCurrency(value) {
+        return currencyFormatter.format(Math.round(value));
+      }
+
+      function formatCompactCurrency(value) {
+        if (!Number.isFinite(value)) return "--";
+        if (Math.abs(value) >= 100000000) return `${(value / 100000000).toFixed(2)}亿`;
+        if (Math.abs(value) >= 10000) return `${(value / 10000).toFixed(1)}万`;
+        return formatCurrency(value);
+      }
+
+      function formatSignedPercent(value) {
+        if (!Number.isFinite(value)) return "--";
+        return `${value >= 0 ? "+" : ""}${(value * 100).toFixed(1)}%`;
+      }
+
+      function formatPrice(value) {
+        if (!Number.isFinite(value)) return "--";
+        return value >= 100 ? value.toFixed(2) : value.toFixed(3);
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      async function requestJson(url, init) {
+        const response = await fetch(url, init);
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(payload.detail || payload.error || `请求失败：HTTP ${response.status}`);
+        }
+        return payload;
+      }
+
+      function readVibeRunSnapshot() {
+        try {
+          const raw = window.localStorage.getItem(vibeRunStorageKey);
+          if (!raw) return null;
+          const snapshot = JSON.parse(raw);
+          if (!snapshot || typeof snapshot.sessionId !== "string" || !snapshot.sessionId) return null;
+          return {
+            sessionId: snapshot.sessionId,
+            attemptId: typeof snapshot.attemptId === "string" ? snapshot.attemptId : "",
+            tools: Array.isArray(snapshot.tools) ? snapshot.tools.slice(-40) : [],
+            liveText: typeof snapshot.liveText === "string" ? snapshot.liveText.slice(-2400) : "",
+            notice: typeof snapshot.notice === "string" ? snapshot.notice : "",
+            status: ["running", "completed", "failed"].includes(snapshot.status) ? snapshot.status : "running",
+            lastEventId: typeof snapshot.lastEventId === "string" ? snapshot.lastEventId : "",
+            answer: typeof snapshot.answer === "string" ? snapshot.answer : "",
+            error: typeof snapshot.error === "string" ? snapshot.error : "",
+            updatedAt: typeof snapshot.updatedAt === "string" ? snapshot.updatedAt : "",
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      function writeVibeRunSnapshot(run, overrides = {}) {
+        if (!run?.sessionId) return;
+        try {
+          window.localStorage.setItem(
+            vibeRunStorageKey,
+            JSON.stringify({
+              sessionId: run.sessionId,
+              attemptId: run.attemptId || "",
+              tools: Array.isArray(run.tools) ? run.tools.slice(-40) : [],
+              liveText: String(run.liveText || "").slice(-2400),
+              notice: String(run.notice || ""),
+              status: overrides.status || run.status || "running",
+              lastEventId: String(run.lastEventId || ""),
+              answer: String(overrides.answer ?? run.answer ?? ""),
+              error: String(overrides.error ?? run.error ?? ""),
+              updatedAt: new Date().toISOString(),
+            })
+          );
+        } catch {
+          // A progress checkpoint is optional and must never interrupt the research task.
+        }
+      }
+
+      function recordVibeEvent(run, event) {
+        const eventId = String(event?.lastEventId || "");
+        if (eventId) run.lastEventId = eventId;
+        writeVibeRunSnapshot(run);
+      }
+
+      const vibeToolLabels = {
+        run_swarm: "运行多智能体研究",
+        web_search: "检索公开信息",
+        search_web: "检索公开信息",
+        market_snapshot: "获取市场快照",
+        get_market_snapshot: "获取市场快照",
+        fetch_market_data: "获取市场数据",
+        company_research: "研究基本面",
+        search_research_reports: "检索研报",
+        run_backtest: "运行历史回测",
+        calculate_metrics: "计算投资指标",
+      };
+
+      function vibeToolLabel(tool) {
+        return vibeToolLabels[tool] || String(tool || "研究工具").replaceAll("_", " ");
+      }
+
+      function renderVibeProgress(run) {
+        const tools = run.tools.slice(-16);
+        const toolRows = tools
+          .map((tool, index) => {
+            const status =
+              tool.status === "running"
+                ? '<span class="inline-block h-2 w-2 animate-pulse rounded-full bg-amber-300"></span>'
+                : tool.status === "error"
+                  ? '<span class="inline-block h-2 w-2 rounded-full bg-red-300"></span>'
+                  : '<span class="inline-block h-2 w-2 rounded-full bg-emerald-300"></span>';
+            const detail = tool.progress || tool.preview || "";
+            return `
+              <div class="flex min-w-0 items-start gap-3 border-l border-white/10 py-1.5 pl-3 text-xs">
+                <span class="mt-1 shrink-0">${status}</span>
+                <span class="min-w-0">
+                  <span class="font-mono text-gray-200">${escapeHtml(vibeToolLabel(tool.tool))}</span>
+                  ${detail ? `<span class="ml-2 text-gray-500">${escapeHtml(detail)}</span>` : ""}
+                </span>
+              </div>
+            `;
+          })
+          .join("");
+        const liveText = String(run.liveText || "").trim().slice(-1600);
+        aiOutput.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-blue-300 shadow-[0_0_16px_rgba(185,255,220,0.65)]"></span>
+              <strong class="text-white">Vibe-Trading 正在研究</strong>
+              <span class="text-xs text-gray-500">${escapeHtml(run.notice || "正在规划研究路径")}</span>
+            </div>
+            <a href="/assistant" target="_top" class="text-xs text-blue-200 hover:text-white">在 AI 助手中查看</a>
+          </div>
+          ${toolRows ? `<div class="mt-3 space-y-1">${toolRows}</div>` : ""}
+          ${liveText ? `<div class="mt-4 border-l-2 border-blue-300/40 pl-3 text-xs leading-6 text-gray-400">${escapeHtml(liveText)}</div>` : ""}
+        `;
+      }
+
+      function renderAiMarkdown(text) {
+        const lines = String(text).split(/\r?\n/);
+        const blocks = [];
+        let tableRows = [];
+
+        const inline = (value) =>
+          escapeHtml(value)
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+            .replace(/`([^`]+)`/g, '<code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.82em] text-blue-100">$1</code>');
+
+        const flushTable = () => {
+          if (!tableRows.length) return;
+          const rows = tableRows.filter((row) => !/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(row));
+          const parsedRows = rows.map((row) =>
+            row
+              .trim()
+              .replace(/^\|/, "")
+              .replace(/\|$/, "")
+              .split("|")
+              .map((cell) => inline(cell.trim()))
+          );
+          const [head, ...body] = parsedRows;
+          blocks.push(`
+            <div class="my-5 overflow-x-auto rounded-lg border border-white/10 bg-white/[0.03]">
+              <table class="min-w-full border-collapse text-left text-sm">
+                ${head ? `<thead class="bg-white/[0.06] text-blue-100"><tr>${head.map((cell) => `<th class="border-b border-white/10 px-3 py-2 font-semibold">${cell}</th>`).join("")}</tr></thead>` : ""}
+                <tbody>${body.map((row) => `<tr class="border-t border-white/10">${row.map((cell) => `<td class="px-3 py-2 align-top text-gray-200">${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          `);
+          tableRows = [];
+        };
+
+        lines.forEach((line) => {
+          if (/^\s*\|.*\|\s*$/.test(line)) {
+            tableRows.push(line);
+            return;
+          }
+
+          flushTable();
+
+          if (!line.trim()) {
+            blocks.push('<div class="h-2"></div>');
+          } else if (line.startsWith("### ")) {
+            blocks.push(`<h4 class="mt-5 text-base font-semibold text-white">${inline(line.slice(4))}</h4>`);
+          } else if (line.startsWith("## ")) {
+            blocks.push(`<h3 class="mt-6 border-t border-white/10 pt-5 text-lg font-semibold text-blue-100">${inline(line.slice(3))}</h3>`);
+          } else if (line.startsWith("# ")) {
+            blocks.push(`<h2 class="text-xl font-semibold text-white">${inline(line.slice(2))}</h2>`);
+          } else if (/^\s*[-*]\s+/.test(line)) {
+            blocks.push(`<div class="my-1 flex gap-2 text-gray-200"><span class="text-blue-300">•</span><span>${inline(line.replace(/^\s*[-*]\s+/, ""))}</span></div>`);
+          } else if (/^\s*\d+\.\s+/.test(line)) {
+            blocks.push(`<div class="my-1 pl-4 text-gray-200">${inline(line)}</div>`);
+          } else {
+            blocks.push(`<p class="my-2 text-gray-200">${inline(line)}</p>`);
+          }
+        });
+
+        flushTable();
+        return blocks.join("");
+      }
+
+      function getSuggestedAssetKey(value) {
+        const normalized = String(value || "")
+          .replace(/[*_`]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+        if (/(标普\s*500|s&p\s*500|\bspy\b)/i.test(normalized)) return "sp500";
+        if (/(纳指\s*100|纳斯达克\s*100|纳指基金|\bqqq\b)/i.test(normalized)) return "nasdaq";
+        if (/(长期国债|国债基金|美国长债|\btlt\b)/i.test(normalized)) return "bond";
+        if (/(黄金基金|黄金资产|黄金|\bgld\b)/i.test(normalized)) return "gold";
+        return "";
+      }
+
+      function parseSuggestedPercent(value) {
+        const match = String(value || "")
+          .replace(/[*_`]/g, "")
+          .match(/(-?\d+(?:\.\d+)?)\s*%/);
+        if (!match) return null;
+        const percent = Number(match[1]);
+        return Number.isFinite(percent) && percent >= 0 && percent <= 100 ? percent / 100 : null;
+      }
+
+      function inferSuggestedMode(text) {
+        const content = String(text || "");
+        const decisionScope = content.slice(
+          Math.max(
+            content.lastIndexOf("最终判定"),
+            content.lastIndexOf("执行模式"),
+            content.lastIndexOf("模式判定"),
+            0
+          )
+        );
+        if (/(?:executionMode|执行模式|模式判定|最终判定|判定)[\s\S]{0,100}(?:smart|只买不卖)/i.test(decisionScope)) {
+          return "smart";
+        }
+        if (/(?:executionMode|执行模式|模式判定|最终判定|判定)[\s\S]{0,100}(?:full|强力再平衡|允许卖出|再平衡模式)/i.test(decisionScope)) {
+          return "full";
+        }
+        if (/(?:smart|只买不卖模式)/i.test(content)) return "smart";
+        if (/(?:executionMode\s*["':：=]+\s*full|强力再平衡|允许卖出并重新分配)/i.test(content)) return "full";
+        return "";
+      }
+
+      function integerizeSuggestedTargets(targets) {
+        const keys = ["sp500", "nasdaq", "bond", "gold"];
+        const total = keys.reduce((sum, key) => sum + Number(targets[key] || 0), 0);
+        if (!Number.isFinite(total) || total <= 0) return null;
+        const rows = keys.map((key, index) => {
+          const exact = (Number(targets[key] || 0) / total) * 100;
+          const integer = Math.floor(exact);
+          return { key, index, exact, integer, remainder: exact - integer };
+        });
+        let pointsLeft = 100 - rows.reduce((sum, row) => sum + row.integer, 0);
+        [...rows]
+          .sort((left, right) => right.remainder - left.remainder || left.index - right.index)
+          .forEach((row) => {
+            if (pointsLeft <= 0) return;
+            rows[row.index].integer += 1;
+            pointsLeft -= 1;
+          });
+        return Object.fromEntries(rows.map((row) => [row.key, row.integer / 100]));
+      }
+
+      function buildSuggestedTargets(targets, payload = {}, source = "structured") {
+        const total = Object.values(targets).reduce((sum, value) => sum + value, 0);
+        const isValid =
+          Object.values(targets).length === 4 &&
+          Object.values(targets).every((value) => Number.isFinite(value) && value >= 0) &&
+          total > 0;
+        if (!isValid) return null;
+        const executionMode =
+          payload.executionMode === "full" || payload.executionMode === "smart"
+            ? payload.executionMode
+            : inferSuggestedMode(payload.sourceText || "");
+        const integerTargets = integerizeSuggestedTargets(targets);
+        if (!integerTargets) return null;
+        return {
+          targets: integerTargets,
+          action: payload.action || (executionMode === "full" ? "执行再平衡" : "只买不卖"),
+          executionMode,
+          confidence: payload.confidence || (source === "structured" ? "未标注" : "报告提取"),
+          source,
+        };
+      }
+
+      function extractSuggestedTargets(text) {
+        const content = String(text || "");
+        const jsonMatch = content.match(/SUGGESTED_TARGETS_JSON\s*(\{[\s\S]*?\})/);
+        if (jsonMatch) {
+          try {
+            const payload = JSON.parse(jsonMatch[1]);
+            const structured = buildSuggestedTargets(
+              {
+                sp500: Number(payload.sp500),
+                nasdaq: Number(payload.nasdaq),
+                bond: Number(payload.bond),
+                gold: Number(payload.gold),
+              },
+              { ...payload, sourceText: content }
+            );
+            if (structured) return structured;
+          } catch {
+            // Fall through to the report-table parser when the model emits malformed JSON.
+          }
+        }
+
+        const lines = content.split(/\r?\n/);
+        const tableTargets = {};
+        let suggestedTargetColumn = -1;
+        for (const line of lines) {
+          if (!line.includes("|")) {
+            if (suggestedTargetColumn >= 0 && Object.keys(tableTargets).length < 4) {
+              suggestedTargetColumn = -1;
+              Object.keys(tableTargets).forEach((key) => delete tableTargets[key]);
+            }
+            continue;
+          }
+          const cells = line
+            .trim()
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((cell) => cell.replace(/[*_`]/g, "").trim());
+          const headerIndex = cells.findIndex((cell) => /(建议目标|推荐目标|目标建议|建议比例)/.test(cell));
+          if (headerIndex >= 0) {
+            suggestedTargetColumn = headerIndex;
+            Object.keys(tableTargets).forEach((key) => delete tableTargets[key]);
+            continue;
+          }
+          if (suggestedTargetColumn < 0 || suggestedTargetColumn >= cells.length) continue;
+          const assetKey = getSuggestedAssetKey(cells[0]);
+          const target = parseSuggestedPercent(cells[suggestedTargetColumn]);
+          if (assetKey && target !== null) tableTargets[assetKey] = target;
+          if (Object.keys(tableTargets).length === 4) {
+            return buildSuggestedTargets(
+              tableTargets,
+              { executionMode: inferSuggestedMode(content), sourceText: content },
+              "report-table"
+            );
+          }
+        }
+
+        let finalMarker = content.lastIndexOf("最终判定");
+        if (finalMarker < 0) finalMarker = content.lastIndexOf("建议调整目标");
+        if (finalMarker < 0) finalMarker = content.lastIndexOf("建议目标");
+        const finalScope = finalMarker >= 0 ? content.slice(finalMarker) : content;
+        const compactPatterns = {
+          sp500: /(?:SPY|标普\s*500)[^\d%]{0,24}(\d+(?:\.\d+)?)\s*%/i,
+          nasdaq: /(?:QQQ|纳指\s*100|纳斯达克\s*100)[^\d%]{0,24}(\d+(?:\.\d+)?)\s*%/i,
+          bond: /(?:TLT|长期国债|国债基金)[^\d%]{0,24}(\d+(?:\.\d+)?)\s*%/i,
+          gold: /(?:GLD|黄金基金|黄金资产|黄金)[^\d%]{0,24}(\d+(?:\.\d+)?)\s*%/i,
+        };
+        const compactTargets = Object.fromEntries(
+          Object.entries(compactPatterns).map(([key, pattern]) => {
+            const match = finalScope.match(pattern);
+            return [key, match ? Number(match[1]) / 100 : Number.NaN];
+          })
+        );
+        return buildSuggestedTargets(
+          compactTargets,
+          { executionMode: inferSuggestedMode(content), sourceText: content },
+          "report-summary"
+        );
+      }
+
+      function renderVibeDecisionSummary(suggestion) {
+        const suggestedMode = chooseModeForSuggestedTargets(suggestion);
+        const modeEnabled = suggestedMode === "full";
+        const targetItems = [
+          ["标普500", suggestion.targets.sp500],
+          ["纳指", suggestion.targets.nasdaq],
+          ["长期国债", suggestion.targets.bond],
+          ["黄金", suggestion.targets.gold],
+        ];
+        return `
+          <section class="mb-6 border-b border-emerald-300/20 pb-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-200">AI 操作结论</p>
+                <h3 class="mt-2 text-lg font-semibold text-white">先确认比例和执行模式，再查看分析依据</h3>
+              </div>
+              <div class="border-l-2 ${modeEnabled ? "border-amber-300" : "border-emerald-300"} pl-3">
+                <p class="text-xs text-gray-500">再平衡模式</p>
+                <p class="mt-1 font-semibold ${modeEnabled ? "text-amber-200" : "text-emerald-200"}">
+                  ${modeEnabled ? "已开启 · 允许卖出调仓" : "已关闭 · 只买不卖"}
+                </p>
+              </div>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+              ${targetItems
+                .map(
+                  ([label, value]) => `
+                    <div class="border-l border-white/15 pl-3">
+                      <p class="text-xs text-gray-500">${label}</p>
+                      <p class="mt-1 font-mono text-2xl font-semibold text-white">${Math.round(value * 100)}%</p>
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      function presentVibeAnswer(answer) {
+        const content = String(answer || "").trim();
+        if (!content) return;
+        aiOutput.classList.remove("hidden");
+        latestAiSuggestedTargets = extractSuggestedTargets(content);
+        const reportHtml = renderAiMarkdown(content);
+        aiOutput.innerHTML = latestAiSuggestedTargets
+          ? `${renderVibeDecisionSummary(latestAiSuggestedTargets)}${reportHtml}`
+          : reportHtml;
+        aiApplyTargetsButton.classList.toggle("hidden", !latestAiSuggestedTargets);
+        if (latestAiSuggestedTargets) {
+          const suggestedMode = chooseModeForSuggestedTargets(latestAiSuggestedTargets);
+          const modeLabel = suggestedMode === "full" ? "再平衡模式" : "只买不卖模式";
+          aiApplyTargetsButton.textContent = `一键导入比例并自动计算｜${modeLabel}`;
+        } else {
+          aiOutput.insertAdjacentHTML(
+            "beforeend",
+            '<div class="mt-5 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-amber-100">报告已生成，但未检测到有效的结构化目标比例，因此没有开放自动导入。</div>'
+          );
+        }
+      }
+
+      function chooseModeForSuggestedTargets(suggestion) {
+        const actionText = String(suggestion?.action || "");
+        const explicitMode = suggestion?.executionMode;
+        const fullSignals = ["卖出", "转入", "转仓", "减仓", "下调", "降低风险", "全面", "强力", "再平衡", "回收", "止盈"];
+        const smartSignals = ["维持", "智能补仓", "只买不卖", "不卖", "无需卖出", "否", "观察", "新增现金", "自然稀释"];
+        const asksFull = fullSignals.some((word) => actionText.includes(word));
+        const asksSmart = smartSignals.some((word) => actionText.includes(word));
+
+        if (explicitMode === "smart" || explicitMode === "full") return explicitMode;
+        if (asksSmart && !asksFull) return "smart";
+        if (asksFull) return "full";
+
+        const targets = suggestion?.targets || suggestion;
+        const currentValues = assets.map((asset) => readPositiveNumber(asset.id));
+        const cash = readPositiveNumber("cash");
+        const newTotal = currentValues.reduce((sum, value) => sum + value, 0) + cash;
+        if (newTotal <= 0) return "smart";
+
+        const normalizedTargets = normalizeTargets(targets);
+        const sellThreshold = Math.max(10, newTotal * 0.002);
+        const needsSelling = assets.some((asset, index) => {
+          const targetValue = newTotal * normalizedTargets[asset.id];
+          return currentValues[index] - targetValue > sellThreshold;
+        });
+
+        return needsSelling ? "full" : "smart";
+      }
+
+      async function applyAiSuggestedTargets() {
+        if (!latestAiSuggestedTargets) return;
+        const suggestedMode = chooseModeForSuggestedTargets(latestAiSuggestedTargets);
+        strategyProfiles.custom.targets = { ...latestAiSuggestedTargets.targets };
+        setStrategy("custom");
+        setMode(suggestedMode);
+        aiApplyTargetsButton.textContent =
+          suggestedMode === "full"
+            ? "已导入建议并开启再平衡模式，正在重新计算"
+            : "已导入建议并切换为只买不卖模式，正在重新计算";
+        aiApplyTargetsButton.disabled = true;
+        try {
+          await calculateAndRender({ delay: 0 });
+          aiApplyTargetsButton.textContent =
+            suggestedMode === "full"
+              ? "已导入整数比例并完成计算｜再平衡已开启"
+              : "已导入整数比例并完成计算｜只买不卖";
+          resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } finally {
+          aiApplyTargetsButton.disabled = false;
+        }
+      }
+
+      function readAiSettings() {
+        const defaults = {
+          openai: { label: "OpenAI", baseUrl: "https://api.openai.com/v1", useProxy: true },
+          zhipu: { label: "智谱", baseUrl: "https://open.bigmodel.cn/api/paas/v4", useProxy: false },
+          deepseek: { label: "DeepSeek", baseUrl: "https://api.deepseek.com", useProxy: false },
+          qwen: { label: "通义千问", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1", useProxy: false },
+          custom: { label: "自定义", baseUrl: "", useProxy: false },
+        };
+        try {
+          const stored = JSON.parse(localStorage.getItem(integrationStorageKey) || "{}");
+          const ai = stored.ai || {};
+          const provider = defaults[ai.provider] ? ai.provider : "openai";
+          const providerDefaults = defaults[provider];
+          return {
+            provider,
+            providerLabel: providerDefaults.label,
+            baseUrl: String(ai.baseUrl || providerDefaults.baseUrl),
+            protocol: "chat",
+            apiKey: String(ai.apiKey || ""),
+            model: String(ai.model || ""),
+            useProxy: typeof ai.useProxy === "boolean" ? ai.useProxy : providerDefaults.useProxy,
+          };
+        } catch {
+          return {
+            provider: "openai",
+            providerLabel: "OpenAI",
+            baseUrl: defaults.openai.baseUrl,
+            protocol: "chat",
+            apiKey: "",
+            model: "",
+            useProxy: true,
+          };
+        }
+      }
+
+      async function resolveAiRuntime(settings = readAiSettings()) {
+        const browserReady = Boolean(settings.baseUrl && settings.apiKey && settings.model);
+        if (browserReady) {
+          return {
+            ready: true,
+            requestSettings: settings,
+            providerLabel: settings.providerLabel,
+            model: settings.model,
+            source: "browser",
+          };
+        }
+
+        try {
+          const status = await requestJson("/api/vibe/status");
+          const serverReady = Boolean(
+            status?.model && (!status.apiKeyRequired || status.apiKeyConfigured)
+          );
+          return {
+            ready: serverReady,
+            requestSettings: {},
+            providerLabel: String(status?.provider || "Vibe-Trading"),
+            model: String(status?.model || ""),
+            source: "server",
+          };
+        } catch (error) {
+          return {
+            ready: false,
+            requestSettings: {},
+            providerLabel: "Vibe-Trading",
+            model: "",
+            source: "server",
+            error,
+          };
+        }
+      }
+
+      async function updateAiConfigSummary(settings = readAiSettings()) {
+        aiConfigSummary.textContent = "正在读取全局 AI 配置...";
+        const runtime = await resolveAiRuntime(settings);
+        if (runtime.ready) {
+          const sourceLabel = runtime.source === "browser" ? "浏览器全局设置" : "研究引擎全局设置";
+          aiConfigSummary.textContent = `Vibe-Trading 将使用${sourceLabel}：${runtime.providerLabel} · ${runtime.model}。本页只提交当前持仓和目标比例，行情、新闻、研报与回测由它自行研究。`;
+          return runtime;
+        }
+        aiConfigSummary.textContent = "尚未配置全局 AI。请从右上角头像进入“设置”，填写 API Key 和模型后再启动 Vibe-Trading 研究。";
+        return runtime;
+      }
+
+      function cloneTargets(targets) {
+        return assets.reduce((next, asset) => {
+          next[asset.id] = targets[asset.id] || 0;
+          return next;
+        }, {});
+      }
+
+      function reduceDefensive(targets, amount, minBond = 0.05, minGold = 0.05) {
+        let remaining = Math.max(0, amount);
+        const bondCut = Math.min(Math.max(0, targets.bond - minBond), remaining * 0.7);
+        targets.bond -= bondCut;
+        remaining -= bondCut;
+        const goldCut = Math.min(Math.max(0, targets.gold - minGold), remaining);
+        targets.gold -= goldCut;
+        remaining -= goldCut;
+        if (remaining > 0) {
+          const extraBondCut = Math.min(Math.max(0, targets.bond - minBond), remaining);
+          targets.bond -= extraBondCut;
+        }
+      }
+
+      function fillDefensiveRemainder(targets, baseTargets, minBond = 0.05, minGold = 0.05) {
+        const remaining = Math.max(0, 1 - targets.sp500 - targets.nasdaq);
+        const defensiveBase = Math.max(0.0001, baseTargets.bond + baseTargets.gold);
+        targets.bond = Math.max(minBond, remaining * (baseTargets.bond / defensiveBase));
+        targets.gold = Math.max(minGold, remaining - targets.bond);
+        const total = targets.sp500 + targets.nasdaq + targets.bond + targets.gold;
+        if (total > 1) {
+          const excess = total - 1;
+          const bondCut = Math.min(excess, Math.max(0, targets.bond - minBond));
+          targets.bond -= bondCut;
+          targets.gold -= Math.min(excess - bondCut, Math.max(0, targets.gold - minGold));
+        }
+      }
+
+      function getActualWeights(currentValues) {
+        const total = currentValues.reduce((sum, value) => sum + value, 0);
+        return assets.reduce((weights, asset, index) => {
+          weights[asset.id] = total > 0 ? currentValues[index] / total : 0;
+          return weights;
+        }, {});
+      }
+
+      function getAiAssistTargets(marketContext, currentValues) {
+        const baseTargets = normalizeTargets(strategyProfiles[strategy].targets);
+        const nextTargets = cloneTargets(baseTargets);
+        const signals = marketContext?.strategySignals?.assets || {};
+        const actualWeights = getActualWeights(currentValues);
+        const nasdaqDrawdown = Number(signals.nasdaq?.drawdownFromPeak);
+        const sp500Drawdown = Number(signals.sp500?.drawdownFromPeak);
+        const nasdaqReturn1y = Number(signals.nasdaq?.return1y);
+        const sp500Return1y = Number(signals.sp500?.return1y);
+        const nasdaqReturn6m = Number(signals.nasdaq?.return6m);
+        const sp500Return6m = Number(signals.sp500?.return6m);
+        const signalAgeDays = marketContext?.strategySignals?.latestDate
+          ? Math.max(0, Math.floor((Date.now() - new Date(marketContext.strategySignals.latestDate).getTime()) / 86400000))
+          : Infinity;
+        const validationSummary = marketContext?.sources?.find((source) => source.label === "国内多源行情交叉验证")?.summary || "";
+        const validationPassed = !validationSummary.includes("需人工复核");
+        const hasReliableSignal = Number.isFinite(nasdaqDrawdown) && Number.isFinite(sp500Drawdown) && signalAgeDays <= 30 && validationPassed;
+        const qqq = hasReliableSignal ? nasdaqDrawdown : 0;
+        const spy = hasReliableSignal ? sp500Drawdown : 0;
+        const nasdaqOverweight = (actualWeights.nasdaq || 0) - baseTargets.nasdaq;
+        const sp500Overweight = (actualWeights.sp500 || 0) - baseTargets.sp500;
+        const isNasdaqHot = qqq > -0.05 && (nasdaqReturn1y >= 0.3 || nasdaqReturn6m >= 0.18);
+        const isSp500Hot = spy > -0.04 && (sp500Return1y >= 0.22 || sp500Return6m >= 0.12);
+        let label = "未触发：按当前风格比例计算";
+        let actionType = "hold";
+
+        if (!hasReliableSignal) {
+          label = validationPassed ? "数据不足：回撤信号缺失或超过30天，不触发智能调仓" : "数据复核：多源行情偏差异常，不触发智能调仓";
+        } else if (nasdaqOverweight >= 0.12 && isNasdaqHot) {
+          nextTargets.sp500 = baseTargets.sp500;
+          nextTargets.nasdaq = Math.max(baseTargets.nasdaq, Math.min(actualWeights.nasdaq - 0.08, baseTargets.nasdaq + 0.03));
+          fillDefensiveRemainder(nextTargets, baseTargets, 0.12, 0.08);
+          label = "纳指严重超配且高位：回收权益利润到债券/黄金";
+          actionType = "riskRecycle";
+        } else if (nasdaqOverweight >= 0.08 && isNasdaqHot) {
+          nextTargets.sp500 = baseTargets.sp500;
+          nextTargets.nasdaq = Math.max(baseTargets.nasdaq, Math.min(actualWeights.nasdaq - 0.05, baseTargets.nasdaq + 0.05));
+          fillDefensiveRemainder(nextTargets, baseTargets, 0.12, 0.08);
+          label = "纳指超配且接近高位：卖出超配部分，回补防守资产";
+          actionType = "riskRecycle";
+        } else if (sp500Overweight >= 0.1 && isSp500Hot) {
+          nextTargets.sp500 = Math.max(baseTargets.sp500, Math.min(actualWeights.sp500 - 0.06, baseTargets.sp500 + 0.03));
+          nextTargets.nasdaq = baseTargets.nasdaq;
+          fillDefensiveRemainder(nextTargets, baseTargets, 0.12, 0.08);
+          label = "标普超配且高位：回收部分大盘权益利润";
+          actionType = "riskRecycle";
+        } else if (qqq <= -0.4) {
+          nextTargets.nasdaq = Math.max(nextTargets.nasdaq, 0.5);
+          nextTargets.bond = Math.max(0.05, Math.min(nextTargets.bond, 0.08));
+          nextTargets.gold = Math.max(0.05, Math.min(nextTargets.gold, 0.07));
+          nextTargets.sp500 = Math.max(0, 1 - nextTargets.nasdaq - nextTargets.bond - nextTargets.gold);
+          label = "纳指深跌：第三档进攻，仍保留防守资产";
+          actionType = "offensiveRebalance";
+        } else if (qqq <= -0.35) {
+          const add = Math.max(0, 0.42 - nextTargets.nasdaq);
+          nextTargets.nasdaq += add;
+          reduceDefensive(nextTargets, add, 0.08, 0.05);
+          label = "纳指大跌：第二档进攻，分批转入纳指";
+          actionType = "offensiveRebalance";
+        } else if (qqq <= -0.25) {
+          const add = Math.max(0, 0.35 - nextTargets.nasdaq);
+          nextTargets.nasdaq += add;
+          reduceDefensive(nextTargets, add, 0.12, 0.07);
+          label = "纳指中大跌：第一档进攻，提高纳指目标";
+          actionType = "offensiveRebalance";
+        } else if (qqq <= -0.15 || spy <= -0.12) {
+          const addNasdaq = strategy === "preservation" ? 0.03 : 0.05;
+          const addSp500 = 0.02;
+          nextTargets.nasdaq += addNasdaq;
+          nextTargets.sp500 += addSp500;
+          reduceDefensive(nextTargets, addNasdaq + addSp500, 0.15, 0.08);
+          label = "中等回撤：权益小幅上调，防守仓轻微让渡";
+          actionType = "offensiveRebalance";
+        } else if (qqq <= -0.08 || spy <= -0.06) {
+          const addNasdaq = strategy === "preservation" ? 0.01 : 0.02;
+          const addSp500 = 0.01;
+          nextTargets.nasdaq += addNasdaq;
+          nextTargets.sp500 += addSp500;
+          reduceDefensive(nextTargets, addNasdaq + addSp500, 0.18, 0.09);
+          label = "小幅回撤：轻微提高本月补仓倾斜";
+          actionType = "buyTilt";
+        } else if (nasdaqOverweight >= 0.05 || sp500Overweight >= 0.05) {
+          label = "权益略有超配但未过热：先减少新增买入，不主动卖出";
+          actionType = "hold";
+        }
+
+        return { label, targets: normalizeTargets(nextTargets), qqq, spy, actionType };
+      }
+
+      async function applyAiAssistTargetsIfNeeded(currentValues) {
+        if (!aiAssistEnabled) return null;
+        const response = await fetch("/api/market-context");
+        latestMarketContext = await response.json();
+        if (!response.ok) throw new Error(latestMarketContext.detail || latestMarketContext.error || "市场信号获取失败");
+
+        const assisted = getAiAssistTargets(latestMarketContext, currentValues);
+        applyTargets(assisted.targets);
+        if (assisted.actionType === "riskRecycle" || assisted.actionType === "offensiveRebalance") {
+          setMode("full");
+        }
+        renderTargetBars();
+        return assisted;
+      }
+
+      function setAiAssistEnabled(enabled) {
+        aiAssistEnabled = enabled;
+        latestMarketContext = enabled ? latestMarketContext : null;
+        if (!enabled) {
+          applyTargets(strategyProfiles[strategy].targets);
+          renderTargetBars();
+        }
+      }
+
+      function buildAiPrompt() {
+        const currentValues = assets.map((asset) => ({ asset, value: readPositiveNumber(asset.id) }));
+        const currentTotal = currentValues.reduce((sum, item) => sum + item.value, 0);
+        const targetTable = assets
+          .map((asset) => `- ${asset.name}: ${asset.ticker}, 目标比例 ${percentFormatter.format(asset.target)}`)
+          .join("\n");
+        const holdingTable = currentValues
+          .map(({ asset, value }) => {
+            const actualWeight = currentTotal > 0 ? value / currentTotal : 0;
+            const drift = actualWeight - asset.target;
+            return `- ${asset.name}: 当前市值 ${formatCurrency(value)}，当前占比 ${percentFormatter.format(actualWeight)}，目标占比 ${percentFormatter.format(asset.target)}，偏离 ${formatSignedPercent(drift)}`;
+          })
+          .join("\n");
+
+        return `请使用 Vibe-Trading 深度研究当前股票与 ETF 定投组合。应用只提供用户当前持仓；行情、新闻、研报、估值背景和回测必须由你自行调用工具获取。
+
+${defaultAiPrompt}
+
+# 用户当前持仓
+当前投资风格：${strategyProfiles[strategy].name}
+当前再平衡模式：${mode === "full" ? "强力再平衡，允许卖出" : "智能补仓，只买不卖"}
+当前持仓总额：${formatCurrency(currentTotal)}
+本月新增现金：${formatCurrency(readPositiveNumber("cash"))}
+投入新增现金后总资产：${formatCurrency(currentTotal + readPositiveNumber("cash"))}
+
+当前目标比例：
+${targetTable}
+
+当前持仓明细：
+${holdingTable}
+
+请不要把应用当前显示的回测结果当作输入；请自行选择合理区间完成回测或压力测试后再判断。`;
+      }
+
+      function parseVibeEvent(event) {
+        try {
+          return JSON.parse(event.data || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function findLastRunningVibeTool(run, tool) {
+        for (let index = run.tools.length - 1; index >= 0; index -= 1) {
+          if (run.tools[index].tool === tool && run.tools[index].status === "running") return run.tools[index];
+        }
+        return null;
+      }
+
+      async function recoverVibeAnswer(run) {
+        for (let index = 0; index < 240; index += 1) {
+          if (run.finished || activeVibeResearch !== run || !run.attemptId) return;
+          await new Promise((resolve) => window.setTimeout(resolve, 1500));
+          try {
+            const history = await requestJson(
+              `/api/vibe/research/messages?sessionId=${encodeURIComponent(run.sessionId)}`
+            );
+            const answer = history.find(
+              (message) =>
+                message.role === "assistant" &&
+                message.linked_attempt_id === run.attemptId &&
+                message.content
+            );
+            if (answer?.content) {
+              run.finish(answer.content);
+              return;
+            }
+          } catch {
+            // SSE is the primary transport; polling only recovers a missed completion event.
+          }
+        }
+      }
+
+      async function startVibeResearch(settings, prompt, resumeSnapshot = null) {
+        activeVibeResearch?.source?.close();
+        const isResume = Boolean(resumeSnapshot?.sessionId);
+        if (!isResume) window.localStorage.removeItem(vibeRunStorageKey);
+        const prepared = isResume
+          ? { sessionId: resumeSnapshot.sessionId }
+          : await requestJson("/api/vibe/research/session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ...settings, prompt }),
+            });
+        const run = {
+          sessionId: prepared.sessionId,
+          attemptId: isResume ? resumeSnapshot.attemptId || "" : "",
+          tools: isResume && Array.isArray(resumeSnapshot.tools) ? resumeSnapshot.tools : [],
+          liveText: isResume ? resumeSnapshot.liveText || "" : "",
+          notice: isResume ? "正在恢复上次研究进度" : "研究会话已建立，正在连接执行引擎",
+          status: "running",
+          lastEventId: isResume ? resumeSnapshot.lastEventId || "" : "",
+          answer: "",
+          error: "",
+          source: null,
+          finished: false,
+          finish: null,
+        };
+        activeVibeResearch = run;
+        writeVibeRunSnapshot(run);
+        renderVibeProgress(run);
+
+        return new Promise((resolve, reject) => {
+          let opened = false;
+          let settled = false;
+          const source = new EventSource(
+            `/api/vibe/research/events?sessionId=${encodeURIComponent(run.sessionId)}${
+              run.lastEventId ? `&lastEventId=${encodeURIComponent(run.lastEventId)}` : ""
+            }`
+          );
+          run.source = source;
+
+          const finish = (answer) => {
+            const content = String(answer || "").trim();
+            if (settled || !content) return;
+            settled = true;
+            run.finished = true;
+            run.status = "completed";
+            run.answer = content;
+            run.notice = "Vibe-Trading 研究已完成";
+            writeVibeRunSnapshot(run, { status: "completed", answer: content });
+            source.close();
+            if (activeVibeResearch === run) activeVibeResearch = null;
+            resolve(content);
+          };
+          const fail = (error) => {
+            if (settled) return;
+            const normalizedError = error instanceof Error ? error : new Error(String(error));
+            settled = true;
+            run.finished = true;
+            run.status = "failed";
+            run.error = normalizedError.message;
+            writeVibeRunSnapshot(run, { status: "failed", error: normalizedError.message });
+            source.close();
+            if (activeVibeResearch === run) activeVibeResearch = null;
+            reject(normalizedError);
+          };
+          run.finish = finish;
+
+          const connectionTimeout = window.setTimeout(() => {
+            if (!opened) fail(new Error("连接 Vibe-Trading 研究事件流超时"));
+          }, 10000);
+
+          source.onopen = async () => {
+            if (opened) return;
+            opened = true;
+            window.clearTimeout(connectionTimeout);
+            if (isResume) {
+              run.notice = "已恢复研究连接，正在补回离开期间的进度";
+              writeVibeRunSnapshot(run);
+              renderVibeProgress(run);
+              void recoverVibeAnswer(run);
+              return;
+            }
+
+            run.notice = "正在提交组合数据与研究提示词";
+            writeVibeRunSnapshot(run);
+            renderVibeProgress(run);
+            try {
+              const sent = await requestJson("/api/vibe/research/message", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sessionId: run.sessionId, prompt }),
+              });
+              run.attemptId = sent.attempt_id;
+              run.notice = "组合数据已导入，正在规划研究路径";
+              writeVibeRunSnapshot(run);
+              renderVibeProgress(run);
+              void recoverVibeAnswer(run);
+            } catch (error) {
+              fail(error);
+            }
+          };
+          source.onerror = () => {
+            if (!opened) {
+              window.clearTimeout(connectionTimeout);
+              fail(new Error("无法连接 Vibe-Trading 研究事件流"));
+              return;
+            }
+            if (!settled) {
+              run.notice = "研究仍在后台运行，正在恢复实时连接";
+              writeVibeRunSnapshot(run);
+              renderVibeProgress(run);
+            }
+          };
+
+          source.addEventListener("attempt.created", (event) => {
+            const data = parseVibeEvent(event);
+            run.attemptId = String(data.attempt_id || run.attemptId);
+            run.notice = "研究任务已创建";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("attempt.started", (event) => {
+            const data = parseVibeEvent(event);
+            run.attemptId = String(data.attempt_id || run.attemptId);
+            run.notice = "Vibe-Trading 正在深度研究";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("reasoning_delta", (event) => {
+            run.notice = "正在推理并组织研究路径";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("stream_reset", (event) => {
+            run.liveText = "";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("text_delta", (event) => {
+            const data = parseVibeEvent(event);
+            run.liveText = `${run.liveText}${String(data.delta || "")}`.slice(-2400);
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("tool_call", (event) => {
+            const data = parseVibeEvent(event);
+            run.tools.push({
+              tool: String(data.tool || "research_tool"),
+              status: "running",
+              progress: "",
+              preview: "",
+            });
+            run.notice = "正在调用研究工具";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("tool_progress", (event) => {
+            const data = parseVibeEvent(event);
+            const tool = findLastRunningVibeTool(run, String(data.tool || ""));
+            if (tool) tool.progress = String(data.message || data.stage || "");
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("tool_result", (event) => {
+            const data = parseVibeEvent(event);
+            const toolName = String(data.tool || "research_tool");
+            const tool = findLastRunningVibeTool(run, toolName);
+            const status = data.status === "ok" ? "ok" : "error";
+            if (tool) {
+              tool.status = status;
+              tool.preview = String(data.preview || "");
+              tool.progress = "";
+            } else {
+              run.tools.push({
+                tool: toolName,
+                status,
+                progress: "",
+                preview: String(data.preview || ""),
+              });
+            }
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("swarm.started", (event) => {
+            run.notice = "多智能体研究团队已启动";
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("swarm.event", (event) => {
+            const data = parseVibeEvent(event);
+            const swarmEvent = data.event || {};
+            if (swarmEvent.type) {
+              run.notice = `多智能体：${String(swarmEvent.type).replaceAll("_", " ")}`;
+            }
+            recordVibeEvent(run, event);
+            renderVibeProgress(run);
+          });
+          source.addEventListener("attempt.completed", (event) => {
+            const data = parseVibeEvent(event);
+            recordVibeEvent(run, event);
+            finish(String(data.summary || run.liveText));
+          });
+          source.addEventListener("attempt.failed", (event) => {
+            const data = parseVibeEvent(event);
+            recordVibeEvent(run, event);
+            fail(new Error(String(data.error || "Vibe-Trading 研究任务执行失败")));
+          });
+        });
+      }
+
+      async function restoreVibeResearch() {
+        const snapshot = readVibeRunSnapshot();
+        if (!snapshot) return;
+        if (snapshot.status === "completed" && snapshot.answer) {
+          presentVibeAnswer(snapshot.answer);
+          return;
+        }
+        if (snapshot.status === "failed") {
+          aiOutput.classList.remove("hidden");
+          aiOutput.innerHTML = `<p class="text-red-300">上次 Vibe-Trading 研究未完成：${escapeHtml(snapshot.error || "研究任务执行失败")}</p>`;
+          return;
+        }
+
+        aiRunButton.disabled = true;
+        aiRunButton.textContent = "正在恢复研究";
+        aiOutput.classList.remove("hidden");
+        renderVibeProgress(snapshot);
+
+        try {
+          let storedSession = null;
+          try {
+            const sessions = await requestJson("/api/vibe/research/sessions");
+            storedSession = Array.isArray(sessions)
+              ? sessions.find((session) => session.session_id === snapshot.sessionId)
+              : null;
+          } catch {
+            // The saved session can still reconnect while the session list is temporarily unavailable.
+          }
+
+          if (storedSession?.last_attempt_id) {
+            snapshot.attemptId = storedSession.last_attempt_id;
+          }
+
+          if (storedSession?.last_attempt_status === "failed") {
+            throw new Error("上次 Vibe-Trading 研究任务执行失败，请重新发起分析");
+          }
+
+          if (storedSession?.last_attempt_status === "completed") {
+            const history = await requestJson(
+              `/api/vibe/research/messages?sessionId=${encodeURIComponent(snapshot.sessionId)}`
+            );
+            const answer = Array.isArray(history)
+              ? [...history].reverse().find(
+                  (message) =>
+                    message.role === "assistant" &&
+                    message.content &&
+                    (!snapshot.attemptId || message.linked_attempt_id === snapshot.attemptId)
+                )
+              : null;
+            if (answer?.content) {
+              snapshot.status = "completed";
+              snapshot.answer = answer.content;
+              snapshot.notice = "Vibe-Trading 研究已完成";
+              writeVibeRunSnapshot(snapshot, { status: "completed", answer: answer.content });
+              presentVibeAnswer(answer.content);
+              return;
+            }
+          }
+
+          const answer = await startVibeResearch(null, null, snapshot);
+          presentVibeAnswer(answer);
+        } catch (error) {
+          aiOutput.innerHTML = `<p class="text-red-300">恢复 Vibe-Trading 研究失败：${escapeHtml(error.message)}</p>`;
+        } finally {
+          aiRunButton.disabled = false;
+          aiRunButton.textContent = "交给 Vibe-Trading 分析";
+        }
+      }
+
+      async function runAiAnalysis() {
+        const settings = readAiSettings();
+        const runtime = await updateAiConfigSummary(settings);
+        if (!runtime.ready) {
+          aiOutput.classList.remove("hidden");
+          aiOutput.innerHTML = `<p class="text-amber-200">${escapeHtml(
+            runtime.error?.message || "请先从右上角头像进入“设置”，填写 AI API Key 和模型后再启动 Vibe-Trading 研究。"
+          )}</p>`;
+          return;
+        }
+
+        aiRunButton.disabled = true;
+        aiRunButton.textContent = "整理持仓中";
+        latestAiSuggestedTargets = null;
+        aiApplyTargetsButton.classList.add("hidden");
+        aiOutput.classList.remove("hidden");
+        aiOutput.innerHTML = '<p class="text-gray-400">正在整理当前持仓和目标比例，行情、新闻与回测将由 Vibe-Trading 自行获取...</p>';
+
+        try {
+          aiOutput.innerHTML = '<p class="text-gray-400">当前持仓已整理，正在创建 Vibe-Trading 深度研究会话...</p>';
+          aiRunButton.textContent = "Vibe-Trading 研究中";
+
+          const answer = await startVibeResearch(runtime.requestSettings, buildAiPrompt());
+          presentVibeAnswer(answer);
+        } catch (error) {
+          aiOutput.innerHTML = `<p class="text-red-300">${escapeHtml(error.message)}</p>`;
+        } finally {
+          aiRunButton.disabled = false;
+          aiRunButton.textContent = "交给 Vibe-Trading 分析";
+        }
+      }
+
+      function readPositiveNumber(id) {
+        const value = Number(document.getElementById(id).value);
+        return Number.isFinite(value) && value > 0 ? value : 0;
+      }
+
+      function getTargetTotal(targets) {
+        return assets.reduce((sum, asset) => sum + (targets[asset.id] || 0), 0);
+      }
+
+      function normalizeTargets(targets) {
+        const total = getTargetTotal(targets);
+        if (total <= 0) return strategyProfiles.balanced.targets;
+
+        return assets.reduce((normalized, asset) => {
+          normalized[asset.id] = (targets[asset.id] || 0) / total;
+          return normalized;
+        }, {});
+      }
+
+      function applyTargets(targets) {
+        const normalizedTargets = normalizeTargets(targets);
+        assets.forEach((asset) => {
+          asset.target = normalizedTargets[asset.id];
+        });
+      }
+
+      function renderStrategyOptions() {
+        strategyOptions.innerHTML = Object.entries(strategyProfiles)
+          .map(([id, profile]) => {
+            const isActive = strategy === id;
+            return `
+              <button
+                type="button"
+                data-strategy="${id}"
+                class="rounded-lg border p-3 text-left ${isActive ? "border-blue-400/60 bg-blue-500/10 shadow-[0_0_24px_rgba(59,130,246,0.18)]" : "border-white/10 bg-white/[0.02] hover:border-blue-500/50"}"
+              >
+                <span class="flex items-center justify-between gap-3">
+                  <span class="text-sm font-semibold ${isActive ? "text-white" : "text-gray-300"}">${profile.name}</span>
+                  <span class="font-mono text-[10px] text-blue-200">${profile.badge}</span>
+                </span>
+                <span class="mt-2 block text-xs leading-5 ${isActive ? "text-gray-300" : "text-gray-500"}">${profile.description}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCustomTargets() {
+        const profile = strategyProfiles.custom;
+        const rawTotal = getTargetTotal(profile.targets);
+        const totalPercent = Math.round(rawTotal * 1000) / 10;
+
+        customTargets.classList.toggle("hidden", strategy !== "custom");
+        customTargets.innerHTML = assets
+          .map((asset) => {
+            const value = Math.round((profile.targets[asset.id] || 0) * 1000) / 10;
+            return `
+              <label class="grid grid-cols-[1fr_92px] items-center gap-3 py-2">
+                <span class="text-sm text-gray-300">${asset.name}</span>
+                <span class="flex items-center gap-2 rounded-md border border-white/10 bg-black/30 px-2">
+                  <input
+                    class="custom-target-input input-field w-full bg-transparent py-2 text-right font-mono text-sm text-white outline-none"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    value="${value}"
+                    data-asset="${asset.id}"
+                  />
+                  <span class="font-mono text-xs text-gray-500">%</span>
+                </span>
+              </label>
+            `;
+          })
+          .join("");
+
+        strategySum.textContent = strategy === "custom" ? `合计 ${totalPercent}%` : "合计 100%";
+        strategySum.className =
+          strategy === "custom" && Math.abs(rawTotal - 1) > 0.001
+            ? "rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs text-amber-200"
+            : "rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-gray-400";
+      }
+
+      function setStrategy(nextStrategy) {
+        strategy = nextStrategy;
+        const profile = strategyProfiles[strategy];
+        applyTargets(profile.targets);
+        strategyCopy.textContent =
+          strategy === "custom" && Math.abs(getTargetTotal(profile.targets) - 1) > 0.001
+            ? "自定义比例会自动归一化后参与计算"
+            : profile.description;
+        renderStrategyOptions();
+        renderCustomTargets();
+        renderInputs();
+        renderTargetBars();
+      }
+
+      function renderInputs() {
+        const existingValues = assets.reduce((values, asset) => {
+          const field = document.getElementById(asset.id);
+          values[asset.id] = field ? field.value : asset.defaultValue;
+          return values;
+        }, {});
+
+        assetInputs.innerHTML = assets
+          .map(
+            (asset) => `
+              <label class="block rounded-lg border border-white/10 bg-black/30 p-4 hover:border-blue-500/50 hover:bg-blue-500/[0.04]">
+                <span class="mb-3 flex items-center justify-between gap-3">
+                  <span class="text-sm font-medium text-gray-200">${asset.name}</span>
+                  <span class="font-mono text-xs text-gray-500">目标 ${percentFormatter.format(asset.target)}</span>
+                </span>
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-lg text-gray-500">¥</span>
+                  <input
+                    id="${asset.id}"
+                    class="input-field w-full bg-transparent font-mono text-2xl font-semibold text-white outline-none placeholder:text-gray-700"
+                    type="number"
+                    min="0"
+                    step="10"
+                    value="${existingValues[asset.id]}"
+                  />
+                </div>
+              </label>
+            `
+          )
+          .join("");
+      }
+
+      function renderTargetBars() {
+        targetBars.innerHTML = assets
+          .map(
+            (asset) => `
+              <div>
+                <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+                  <span class="text-gray-300">${asset.name}</span>
+                  <span class="font-mono text-blue-200">${percentFormatter.format(asset.target)}</span>
+                </div>
+                <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div class="h-full rounded-full bg-gradient-to-r from-blue-300 to-white" style="width: ${asset.target * 100}%"></div>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        modeToggle.dataset.mode = mode;
+        modeCopy.textContent = mode === "smart" ? "智能定投补仓，只买不卖" : "全面强力再平衡，允许卖出";
+
+      }
+
+      function calculateFullRebalance(currentValues, cash) {
+        const newTotal = currentValues.reduce((sum, value) => sum + value, 0) + cash;
+        return assets.map((asset, index) => {
+          const targetValue = newTotal * asset.target;
+          const trade = targetValue - currentValues[index];
+          return { asset, trade, targetValue };
+        });
+      }
+
+      function calculateSmartBuy(currentValues, cash) {
+        const allocation = new Array(assets.length).fill(0);
+        let remainingCash = Math.max(0, cash);
+        const step = 10;
+
+        while (remainingCash > 0.0001) {
+          const chunk = Math.min(step, remainingCash);
+          const runningTotal = currentValues.reduce((sum, value, index) => sum + value + allocation[index], 0) + remainingCash;
+
+          let mostUnderweightIndex = 0;
+          let largestGap = -Infinity;
+
+          assets.forEach((asset, index) => {
+            const projectedValue = currentValues[index] + allocation[index];
+            const actualRatio = runningTotal > 0 ? projectedValue / runningTotal : 0;
+            const gap = asset.target - actualRatio;
+
+            if (gap > largestGap) {
+              largestGap = gap;
+              mostUnderweightIndex = index;
+            }
+          });
+
+          allocation[mostUnderweightIndex] += chunk;
+          remainingCash -= chunk;
+        }
+
+        const newTotal = currentValues.reduce((sum, value) => sum + value, 0) + cash;
+        return assets.map((asset, index) => ({
+          asset,
+          trade: allocation[index],
+          targetValue: newTotal * asset.target,
+        }));
+      }
+
+      function getMaxDeviation(currentValues, cash) {
+        const total = currentValues.reduce((sum, value) => sum + value, 0) + cash;
+        if (total <= 0) return 0;
+
+        return assets.reduce((maxDeviation, asset, index) => {
+          const ratio = currentValues[index] / total;
+          return Math.max(maxDeviation, Math.abs(asset.target - ratio));
+        }, 0);
+      }
+
+      function buildMonthlyRows(pricePayload) {
+        const priceMaps = assets.reduce((maps, asset) => {
+          const rows = pricePayload.assets?.[asset.id]?.prices || [];
+          maps[asset.id] = new Map(rows.map((row) => [row.date.slice(0, 7), row.close]));
+          return maps;
+        }, {});
+
+        const commonMonths = [...priceMaps.sp500.keys()]
+          .filter((month) => assets.every((asset) => priceMaps[asset.id].has(month)))
+          .sort();
+
+        return commonMonths.map((month) => ({
+          month,
+          prices: assets.reduce((prices, asset) => {
+            prices[asset.id] = priceMaps[asset.id].get(month);
+            return prices;
+          }, {}),
+        }));
+      }
+
+      function runBacktestSimulation(monthlyRows, initialInvestment, monthlyInvestment, rebalanceMode) {
+        if (!monthlyRows.length) return [];
+
+        const shares = assets.reduce((state, asset) => {
+          state[asset.id] = 0;
+          return state;
+        }, {});
+        const rows = [];
+        let invested = 0;
+
+        monthlyRows.forEach((row, index) => {
+          const contribution = index === 0 ? initialInvestment : monthlyInvestment;
+          invested += contribution;
+
+          const currentValues = assets.map((asset) => shares[asset.id] * row.prices[asset.id]);
+          const trades =
+            rebalanceMode === "full"
+              ? calculateFullRebalance(currentValues, contribution)
+              : calculateSmartBuy(currentValues, contribution);
+
+          trades.forEach(({ asset, trade }) => {
+            shares[asset.id] = Math.max(0, shares[asset.id] + trade / row.prices[asset.id]);
+          });
+
+          const currentValue = assets.reduce((sum, asset) => sum + shares[asset.id] * row.prices[asset.id], 0);
+          rows.push({
+            month: row.month,
+            value: currentValue,
+            invested,
+            mode: rebalanceMode,
+          });
+        });
+
+        return rows;
+      }
+
+      function getBacktestStats(rows) {
+        if (!rows.length) {
+          return { finalValue: 0, invested: 0, totalReturn: 0, maxDrawdown: 0 };
+        }
+
+        let peak = rows[0].value;
+        let maxDrawdown = 0;
+        rows.forEach((row) => {
+          peak = Math.max(peak, row.value);
+          maxDrawdown = Math.min(maxDrawdown, row.value / peak - 1);
+        });
+
+        const last = rows[rows.length - 1];
+        return {
+          finalValue: last.value,
+          invested: last.invested,
+          totalReturn: last.value / last.invested - 1,
+          maxDrawdown,
+        };
+      }
+
+      function renderBacktestMetrics(stats) {
+        backtestMetrics.innerHTML = `
+          <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <p class="font-mono text-xs text-gray-500">最终资产</p>
+            <p class="mt-2 font-mono text-lg font-semibold text-white">${formatCompactCurrency(stats.finalValue)}</p>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <p class="font-mono text-xs text-gray-500">累计投入</p>
+            <p class="mt-2 font-mono text-lg font-semibold text-white">${formatCompactCurrency(stats.invested)}</p>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <p class="font-mono text-xs text-gray-500">总收益率</p>
+            <p class="mt-2 font-mono text-lg font-semibold ${stats.totalReturn >= 0 ? "text-emerald-300" : "text-red-300"}">${formatSignedPercent(stats.totalReturn)}</p>
+          </div>
+          <div class="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <p class="font-mono text-xs text-gray-500">最大回撤</p>
+            <p class="mt-2 font-mono text-lg font-semibold text-red-300">${formatSignedPercent(stats.maxDrawdown)}</p>
+          </div>
+        `;
+      }
+
+      function drawBacktestChart(rows) {
+        const canvas = backtestChart;
+        const container = canvas.parentElement;
+        const context = canvas.getContext("2d");
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        context.clearRect(0, 0, width, height);
+
+        if (rows.length < 2) return;
+
+        const padding = { top: 42, right: 28, bottom: 54, left: 58 };
+        const values = rows.flatMap((row) => [row.value, row.invested]);
+        const minValue = 0;
+        const maxValue = Math.max(...values) * 1.08;
+        const plotWidth = width - padding.left - padding.right;
+        const plotHeight = height - padding.top - padding.bottom;
+        const xFor = (index) => padding.left + (index / (rows.length - 1)) * plotWidth;
+        const yFor = (value) => padding.top + (1 - (value - minValue) / (maxValue - minValue)) * plotHeight;
+        const monthTime = (month) => new Date(`${month}-01T00:00:00Z`).getTime();
+        const firstTime = monthTime(rows[0].month);
+        const lastTime = monthTime(rows[rows.length - 1].month);
+        const xForMonth = (month) => {
+          const progress = (monthTime(month) - firstTime) / (lastTime - firstTime);
+          return padding.left + progress * plotWidth;
+        };
+
+        context.strokeStyle = "rgba(255,255,255,0.08)";
+        context.lineWidth = 1;
+        context.font = "11px ui-monospace, SFMono-Regular, Consolas, monospace";
+        context.fillStyle = "rgba(156, 163, 175, 0.78)";
+
+        for (let index = 0; index <= 4; index += 1) {
+          const y = padding.top + (index / 4) * plotHeight;
+          context.beginPath();
+          context.moveTo(padding.left, y);
+          context.lineTo(width - padding.right, y);
+          context.stroke();
+          const label = formatCompactCurrency(maxValue * (1 - index / 4));
+          context.fillText(label, 12, y + 4);
+        }
+
+        const firstYear = Number(rows[0].month.slice(0, 4));
+        const lastYear = Number(rows[rows.length - 1].month.slice(0, 4));
+        const yearStep = width >= 920 ? 2 : width >= 640 ? 4 : 6;
+        const firstTickYear = Math.ceil(firstYear / yearStep) * yearStep;
+        context.textAlign = "center";
+        context.textBaseline = "top";
+        context.fillStyle = "rgba(156, 163, 175, 0.78)";
+
+        for (let year = firstTickYear; year <= lastYear; year += yearStep) {
+          const x = xForMonth(`${year}-01`);
+          context.strokeStyle = year % 10 === 0 ? "rgba(185, 255, 220, 0.14)" : "rgba(255,255,255,0.06)";
+          context.beginPath();
+          context.moveTo(x, padding.top);
+          context.lineTo(x, height - padding.bottom);
+          context.stroke();
+          context.fillText(String(year), x, height - padding.bottom + 14);
+        }
+
+        const stressEvents = [
+          { month: "2008-09", label: "08 次贷危机", tone: "rgba(248, 113, 113, 0.9)", guide: "rgba(248, 113, 113, 0.42)" },
+          { month: "2015-06", label: "15-16 A股异常波动", tone: "rgba(251, 191, 36, 0.92)", guide: "rgba(251, 191, 36, 0.42)" },
+          { month: "2020-03", label: "20 疫情冲击", tone: "rgba(185, 255, 220, 0.86)", guide: "rgba(185, 255, 220, 0.34)" },
+          { month: "2022-03", label: "22 加息通胀", tone: "rgba(192, 132, 252, 0.9)", guide: "rgba(192, 132, 252, 0.42)" },
+        ].filter((event) => monthTime(event.month) >= firstTime && monthTime(event.month) <= lastTime);
+
+        stressEvents.forEach((event, index) => {
+          const x = xForMonth(event.month);
+          const labelY = padding.top + 8 + (index % 2) * 22;
+          context.strokeStyle = event.guide;
+          context.setLineDash([4, 6]);
+          context.beginPath();
+          context.moveTo(x, padding.top);
+          context.lineTo(x, height - padding.bottom);
+          context.stroke();
+          context.setLineDash([]);
+
+          context.fillStyle = "rgba(0, 0, 0, 0.56)";
+          const labelWidth = context.measureText(event.label).width + 16;
+          const labelX = Math.min(Math.max(x, padding.left + labelWidth / 2), width - padding.right - labelWidth / 2);
+          context.fillRect(labelX - labelWidth / 2, labelY - 4, labelWidth, 18);
+          context.strokeStyle = event.tone;
+          context.strokeRect(labelX - labelWidth / 2, labelY - 4, labelWidth, 18);
+          context.fillStyle = event.tone;
+          context.fillText(event.label, labelX, labelY);
+        });
+
+        function drawLine(key, color, shadowColor) {
+          context.beginPath();
+          rows.forEach((row, index) => {
+            const x = xFor(index);
+            const y = yFor(row[key]);
+            index === 0 ? context.moveTo(x, y) : context.lineTo(x, y);
+          });
+          context.strokeStyle = color;
+          context.lineWidth = 2.4;
+          context.shadowColor = shadowColor;
+          context.shadowBlur = 18;
+          context.stroke();
+          context.shadowBlur = 0;
+        }
+
+        drawLine("invested", "rgba(156, 163, 175, 0.88)", "rgba(156, 163, 175, 0.18)");
+        drawLine("value", "rgba(185, 255, 220, 0.96)", "rgba(185, 255, 220, 0.36)");
+
+        if (backtestHoverIndex !== null && rows[backtestHoverIndex]) {
+          const row = rows[backtestHoverIndex];
+          const x = xFor(backtestHoverIndex);
+          const valueY = yFor(row.value);
+          const investedY = yFor(row.invested);
+
+          context.strokeStyle = "rgba(185, 255, 220, 0.42)";
+          context.setLineDash([4, 4]);
+          context.beginPath();
+          context.moveTo(x, padding.top);
+          context.lineTo(x, height - padding.bottom);
+          context.moveTo(padding.left, valueY);
+          context.lineTo(width - padding.right, valueY);
+          context.stroke();
+          context.setLineDash([]);
+
+          context.fillStyle = "rgba(185, 255, 220, 0.95)";
+          context.beginPath();
+          context.arc(x, valueY, 4, 0, Math.PI * 2);
+          context.fill();
+
+          context.fillStyle = "rgba(156, 163, 175, 0.95)";
+          context.beginPath();
+          context.arc(x, investedY, 3.5, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        context.textAlign = "left";
+        context.textBaseline = "alphabetic";
+        context.fillStyle = "rgba(185, 255, 220, 0.95)";
+        context.fillRect(width - 168, 24, 18, 2);
+        context.fillText("策略资产", width - 142, 28);
+        context.fillStyle = "rgba(156, 163, 175, 0.88)";
+        context.fillRect(width - 168, 46, 18, 2);
+        context.fillText("累计投入", width - 142, 50);
+      }
+
+      function updateBacktestTooltip(event) {
+        if (!backtestSeries.length) return;
+
+        const rect = backtestChart.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const padding = { left: 58, right: 28 };
+        const plotWidth = rect.width - padding.left - padding.right;
+        const index = Math.round(((x - padding.left) / plotWidth) * (backtestSeries.length - 1));
+        const safeIndex = Math.min(Math.max(index, 0), backtestSeries.length - 1);
+        const row = backtestSeries[safeIndex];
+        const gain = row.invested > 0 ? row.value / row.invested - 1 : 0;
+
+        backtestHoverIndex = safeIndex;
+        backtestTooltip.innerHTML = `
+          <div class="text-blue-200">${row.month}</div>
+          <div>策略资产 ${formatCompactCurrency(row.value)}</div>
+          <div>累计投入 ${formatCompactCurrency(row.invested)}</div>
+          <div class="${gain >= 0 ? "text-emerald-300" : "text-red-300"}">累计收益 ${formatSignedPercent(gain)}</div>
+        `;
+        backtestTooltip.style.left = `${Math.min(rect.width - 170, Math.max(12, x + 14))}px`;
+        backtestTooltip.style.top = `${Math.max(12, event.clientY - rect.top - 56)}px`;
+        backtestTooltip.classList.remove("hidden");
+        drawBacktestChart(backtestSeries);
+      }
+
+      function getVisibleCandles() {
+        const candles = candlePayload?.candles || [];
+        if (!candles.length) return [];
+        const safeEnd = candleEndIndex === null ? candles.length - 1 : Math.min(candleEndIndex, candles.length - 1);
+        const safeCount = Math.min(candleVisibleCount, candles.length);
+        const start = Math.max(0, safeEnd - safeCount + 1);
+        return candles.slice(start, safeEnd + 1).map((candle, index) => ({ ...candle, sourceIndex: start + index }));
+      }
+
+      function setActiveButton(container, selector, key, activeValue) {
+        const baseClass = selector === ".candle-asset" ? "candle-asset" : "candle-timeframe";
+        const sharedClass = `${baseClass} rounded-lg border px-3 py-2 font-mono text-xs`;
+        const activeClass = "border-blue-400/50 bg-blue-500/20 text-blue-100";
+        const inactiveClass = "border-white/10 bg-white/[0.04] text-gray-300";
+
+        container.querySelectorAll(selector).forEach((button) => {
+          const isActive = button.dataset[key] === activeValue;
+          button.className = `${sharedClass} ${isActive ? activeClass : inactiveClass}`;
+        });
+      }
+
+      function drawCandleChart() {
+        const canvas = candleChart;
+        const container = canvas.parentElement;
+        const context = canvas.getContext("2d");
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        context.clearRect(0, 0, width, height);
+
+        const visible = getVisibleCandles();
+        if (!visible.length) return;
+
+        const padding = { top: 24, right: 74, bottom: 38, left: 18 };
+        const plotWidth = width - padding.left - padding.right;
+        const plotHeight = height - padding.top - padding.bottom;
+        const minLow = Math.min(...visible.map((candle) => candle.low));
+        const maxHigh = Math.max(...visible.map((candle) => candle.high));
+        const priceRange = Math.max(0.0001, maxHigh - minLow);
+        const minPrice = minLow - priceRange * 0.06;
+        const maxPrice = maxHigh + priceRange * 0.06;
+        const candleWidth = Math.max(3, Math.min(18, plotWidth / visible.length * 0.62));
+        const step = plotWidth / Math.max(1, visible.length - 1);
+        const yFor = (price) => padding.top + (1 - (price - minPrice) / (maxPrice - minPrice)) * plotHeight;
+        const xFor = (index) => padding.left + index * step;
+
+        context.strokeStyle = "rgba(255,255,255,0.07)";
+        context.lineWidth = 1;
+        context.font = "11px ui-monospace, SFMono-Regular, Consolas, monospace";
+        context.textAlign = "right";
+        context.textBaseline = "middle";
+
+        for (let index = 0; index <= 5; index += 1) {
+          const price = maxPrice - ((maxPrice - minPrice) * index) / 5;
+          const y = yFor(price);
+          context.beginPath();
+          context.moveTo(padding.left, y);
+          context.lineTo(width - padding.right, y);
+          context.stroke();
+          context.fillStyle = "rgba(156, 163, 175, 0.82)";
+          context.fillText(formatPrice(price), width - 12, y);
+        }
+
+        visible.forEach((candle, index) => {
+          const x = xFor(index);
+          const openY = yFor(candle.open);
+          const closeY = yFor(candle.close);
+          const highY = yFor(candle.high);
+          const lowY = yFor(candle.low);
+          const up = candle.close >= candle.open;
+          const color = up ? "rgba(52, 211, 153, 0.95)" : "rgba(248, 113, 113, 0.95)";
+          const bodyTop = Math.min(openY, closeY);
+          const bodyHeight = Math.max(1, Math.abs(closeY - openY));
+
+          context.strokeStyle = color;
+          context.fillStyle = up ? "rgba(52, 211, 153, 0.18)" : "rgba(248, 113, 113, 0.78)";
+          context.beginPath();
+          context.moveTo(x, highY);
+          context.lineTo(x, lowY);
+          context.stroke();
+          context.fillRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+          context.strokeRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        });
+
+        const dateTickCount = Math.min(6, visible.length);
+        context.textAlign = "center";
+        context.textBaseline = "top";
+        context.fillStyle = "rgba(156, 163, 175, 0.8)";
+        for (let tick = 0; tick < dateTickCount; tick += 1) {
+          const index = Math.round((visible.length - 1) * (tick / Math.max(1, dateTickCount - 1)));
+          const candle = visible[index];
+          const x = xFor(index);
+          context.fillText(candle.date.slice(0, candleTimeframe === "1y" ? 4 : 7), x, height - padding.bottom + 16);
+        }
+
+        if (candleHoverIndex !== null) {
+          const localIndex = visible.findIndex((candle) => candle.sourceIndex === candleHoverIndex);
+          if (localIndex >= 0) {
+            const candle = visible[localIndex];
+            const x = xFor(localIndex);
+            const y = yFor(candle.close);
+            context.strokeStyle = "rgba(185, 255, 220, 0.42)";
+            context.setLineDash([4, 4]);
+            context.beginPath();
+            context.moveTo(x, padding.top);
+            context.lineTo(x, height - padding.bottom);
+            context.moveTo(padding.left, y);
+            context.lineTo(width - padding.right, y);
+            context.stroke();
+            context.setLineDash([]);
+          }
+        }
+      }
+
+      async function fetchJsonWithFallback(primaryUrl, fallbackUrl, errorMessage) {
+        try {
+          const response = await fetch(primaryUrl);
+          if (response.ok) return await response.json();
+        } catch {}
+
+        if (fallbackUrl) {
+          const fallbackResponse = await fetch(fallbackUrl);
+          if (fallbackResponse.ok) return await fallbackResponse.json();
+        }
+
+        throw new Error(errorMessage);
+      }
+
+      async function loadCandles() {
+        const cacheKey = `${candleAsset}:${candleTimeframe}`;
+        candleEmpty.classList.remove("hidden");
+        candleEmpty.textContent = "正在读取真实 K 线行情...";
+        candleTooltip.classList.add("hidden");
+        candleHoverIndex = null;
+        candleTitle.textContent = `${candleAssets[candleAsset].label} · ${candleAssets[candleAsset].ticker} · ${timeframeLabels[candleTimeframe]}`;
+        setActiveButton(candleAssetTabs, ".candle-asset", "asset", candleAsset);
+        setActiveButton(candleTimeframeTabs, ".candle-timeframe", "timeframe", candleTimeframe);
+
+        try {
+          if (!candleCache.has(cacheKey)) {
+            candleCache.set(
+              cacheKey,
+              await fetchJsonWithFallback(
+                `/api/candles?asset=${encodeURIComponent(candleAsset)}&timeframe=${encodeURIComponent(candleTimeframe)}`,
+                `data/candles/${candleAsset}-${candleTimeframe}.json`,
+                "K线行情获取失败"
+              )
+            );
+          }
+
+          candlePayload = candleCache.get(cacheKey);
+          const total = candlePayload.candles.length;
+          candleVisibleCount = Math.min(total, candleTimeframe === "1d" ? 180 : candleTimeframe === "1w" ? 160 : candleTimeframe === "1mo" ? 120 : 60);
+          candleEndIndex = total - 1;
+          candleEmpty.classList.add("hidden");
+          candleNote.textContent = `区间：${candlePayload.startDate} 至 ${candlePayload.endDate}。${candlePayload.sources}。${candlePayload.disclaimer}`;
+          drawCandleChart();
+        } catch (error) {
+          candleEmpty.textContent = error.message;
+          candleNote.textContent = "真实 K 线行情暂时不可用，请稍后重试或检查网络。";
+        }
+      }
+
+      function updateCandleTooltip(event) {
+        const visible = getVisibleCandles();
+        if (!visible.length) return;
+        const rect = candleChart.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const padding = { left: 18, right: 74 };
+        const plotWidth = rect.width - padding.left - padding.right;
+        const index = Math.round(((x - padding.left) / plotWidth) * (visible.length - 1));
+        const candle = visible[Math.min(Math.max(index, 0), visible.length - 1)];
+        candleHoverIndex = candle.sourceIndex;
+        candleTooltip.innerHTML = `
+          <div class="text-blue-200">${candle.date} · ${candleAssets[candleAsset].ticker}</div>
+          <div>开 ${formatPrice(candle.open)}　高 ${formatPrice(candle.high)}</div>
+          <div>低 ${formatPrice(candle.low)}　收 ${formatPrice(candle.close)}</div>
+          <div class="text-gray-400">量 ${new Intl.NumberFormat("zh-CN", { notation: "compact" }).format(candle.volume)}</div>
+        `;
+        candleTooltip.style.left = `${Math.min(rect.width - 180, Math.max(12, x + 14))}px`;
+        candleTooltip.style.top = `${Math.max(12, event.clientY - rect.top - 42)}px`;
+        candleTooltip.classList.remove("hidden");
+        drawCandleChart();
+      }
+
+      function zoomCandles(event) {
+        if (!candlePayload?.candles?.length) return;
+        event.preventDefault();
+        const direction = event.deltaY > 0 ? 1 : -1;
+        const nextCount = Math.round(candleVisibleCount * (direction > 0 ? 1.18 : 0.84));
+        candleVisibleCount = Math.min(candlePayload.candles.length, Math.max(24, nextCount));
+        drawCandleChart();
+      }
+
+      function panCandles(deltaX) {
+        if (!candlePayload?.candles?.length || !deltaX) return;
+        const step = Math.max(1, Math.round(candleVisibleCount / 80));
+        const direction = deltaX > 0 ? -step : step;
+        candleEndIndex = Math.min(candlePayload.candles.length - 1, Math.max(candleVisibleCount - 1, candleEndIndex + direction));
+        drawCandleChart();
+      }
+
+      async function runBacktest() {
+        runBacktestButton.disabled = true;
+        runBacktestButton.textContent = "计算回测中";
+        backtestEmpty.textContent = "正在生成月度路径并计算回测...";
+        backtestEmpty.classList.remove("hidden");
+
+        try {
+          const payload = await fetchJsonWithFallback("/api/backtest-prices", "data/backtest-prices.json", "历史行情获取失败");
+          latestBacktestPayload = payload;
+          const monthlyRows = buildMonthlyRows(payload);
+          const initialInvestment = readPositiveNumber("backtest-initial");
+          const monthlyInvestment = readPositiveNumber("backtest-monthly");
+          const backtestMode = mode;
+          backtestSeries = runBacktestSimulation(monthlyRows, initialInvestment, monthlyInvestment, backtestMode);
+          const stats = getBacktestStats(backtestSeries);
+
+          renderBacktestMetrics(stats);
+          drawBacktestChart(backtestSeries);
+          backtestEmpty.classList.add("hidden");
+          backtestNote.textContent = `回测区间：${payload.startDate.slice(0, 7)} 至 ${payload.endDate.slice(0, 7)}，共 ${payload.monthCount} 个月。模式：${backtestMode === "smart" ? "智能补仓，只买不卖" : "强力再平衡，允许卖出"}。数据源：${payload.sources}。${payload.disclaimer}`;
+        } catch (error) {
+          backtestEmpty.textContent = "真实历史行情暂时获取失败，请稍后重试或检查网络。";
+          backtestNote.textContent = error.message;
+        } finally {
+          runBacktestButton.disabled = false;
+          runBacktestButton.textContent = "运行回测";
+        }
+      }
+
+      function renderResults(results, currentValues, cash) {
+        const currentTotal = currentValues.reduce((sum, value) => sum + value, 0);
+        const newTotal = currentTotal + cash;
+
+        portfolioTotal.innerHTML = `
+          <p class="text-xs uppercase tracking-[0.18em] text-gray-500">总资产</p>
+          <p class="mt-1 text-lg text-gray-300">${formatCurrency(newTotal)}</p>
+        `;
+
+        summaryMode.textContent = `${strategyProfiles[strategy].name}${aiAssistEnabled ? "+AI智能调仓" : ""}｜${mode === "smart" ? "智能补仓" : "全面再平衡"}`;
+        summaryCash.textContent = formatCurrency(cash);
+        summaryDrift.textContent = percentFormatter.format(getMaxDeviation(currentValues, cash));
+
+        tradeList.innerHTML = results
+          .map(({ asset, trade, targetValue }) => {
+            const action = trade > 0 ? "买入" : trade < 0 ? "卖出" : "持有";
+            const actionText = trade > 0 ? "买入" : trade < 0 ? "卖出" : "持有";
+            const tone =
+              trade > 0
+                ? "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300"
+                : trade < 0
+                  ? "border-red-400/20 bg-red-400/[0.06] text-red-300"
+                  : "border-white/10 bg-white/[0.04] text-gray-300";
+            const dot = trade > 0 ? "bg-emerald-300" : trade < 0 ? "bg-red-300" : "bg-gray-400";
+
+            return `
+              <article class="rounded-lg border border-white/10 bg-black/30 p-4 hover:border-blue-500/50 hover:bg-blue-500/[0.04]">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <div class="flex items-center gap-3">
+                      <span class="h-2.5 w-2.5 rounded-full ${dot} shadow-[0_0_18px_currentColor]"></span>
+                      <h3 class="font-semibold text-white">${asset.name}</h3>
+                    </div>
+                    <p class="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-gray-500">${asset.ticker}｜目标 ${percentFormatter.format(asset.target)}</p>
+                  </div>
+                  <span class="rounded-full border px-3 py-1 font-mono text-xs ${tone}">${action}</span>
+                </div>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.14em] text-gray-500">交易指令</p>
+                    <p class="mt-1 font-mono text-2xl font-bold ${trade < 0 ? "text-red-300" : trade > 0 ? "text-emerald-300" : "text-gray-300"}">${actionText} ${formatCurrency(Math.abs(trade))}</p>
+                  </div>
+                  <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.14em] text-gray-500">目标市值</p>
+                    <p class="mt-1 font-mono text-lg text-gray-200">${formatCurrency(targetValue)}</p>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        emptyState.classList.add("hidden");
+        resultPanel.classList.remove("hidden");
+        resultPanel.classList.add("flex", "result-enter");
+        requestAnimationFrame(() => {
+          resultPanel.classList.add("result-enter-active");
+        });
+      }
+
+      modeToggle.addEventListener("click", () => setMode(mode === "smart" ? "full" : "smart"));
+      runBacktestButton.addEventListener("click", runBacktest);
+      aiRunButton.addEventListener("click", runAiAnalysis);
+      aiApplyTargetsButton.addEventListener("click", applyAiSuggestedTargets);
+      window.addEventListener("storage", (event) => {
+        if (event.key === integrationStorageKey) updateAiConfigSummary();
+      });
+      window.addEventListener("beforeunload", () => {
+        if (activeVibeResearch) writeVibeRunSnapshot(activeVibeResearch);
+      });
+      backtestChart.addEventListener("mousemove", updateBacktestTooltip);
+      backtestChart.addEventListener("mouseleave", () => {
+        backtestHoverIndex = null;
+        backtestTooltip.classList.add("hidden");
+        if (backtestSeries.length) drawBacktestChart(backtestSeries);
+      });
+      window.addEventListener("resize", () => {
+        if (backtestSeries.length) drawBacktestChart(backtestSeries);
+        if (candlePayload) drawCandleChart();
+      });
+      candleAssetTabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-asset]");
+        if (!button) return;
+        candleAsset = button.dataset.asset;
+        loadCandles();
+      });
+      candleTimeframeTabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-timeframe]");
+        if (!button) return;
+        candleTimeframe = button.dataset.timeframe;
+        loadCandles();
+      });
+      candleChart.addEventListener("mousemove", updateCandleTooltip);
+      candleChart.addEventListener("mouseleave", () => {
+        candleHoverIndex = null;
+        candleTooltip.classList.add("hidden");
+        drawCandleChart();
+      });
+      candleChart.addEventListener("wheel", zoomCandles, { passive: false });
+      candleChart.addEventListener("mousedown", (event) => {
+        candleDragStart = { x: event.clientX };
+      });
+      window.addEventListener("mousemove", (event) => {
+        if (!candleDragStart) return;
+        const deltaX = event.clientX - candleDragStart.x;
+        if (Math.abs(deltaX) >= 8) {
+          panCandles(deltaX);
+          candleDragStart.x = event.clientX;
+        }
+      });
+      window.addEventListener("mouseup", () => {
+        candleDragStart = null;
+      });
+      strategyOptions.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-strategy]");
+        if (!button) return;
+        setStrategy(button.dataset.strategy);
+      });
+
+      customTargets.addEventListener("input", (event) => {
+        const field = event.target.closest(".custom-target-input");
+        if (!field) return;
+
+        const value = Number(field.value);
+        strategyProfiles.custom.targets[field.dataset.asset] = Number.isFinite(value) && value > 0 ? value / 100 : 0;
+        applyTargets(strategyProfiles.custom.targets);
+
+        const rawTotal = getTargetTotal(strategyProfiles.custom.targets);
+        const totalPercent = Math.round(rawTotal * 1000) / 10;
+        strategySum.textContent = `合计 ${totalPercent}%`;
+        strategySum.className =
+          Math.abs(rawTotal - 1) > 0.001
+            ? "rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs text-amber-200"
+            : "rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-gray-400";
+        strategyCopy.textContent =
+          Math.abs(rawTotal - 1) > 0.001
+            ? "自定义比例会自动归一化后参与计算"
+            : strategyProfiles.custom.description;
+        renderInputs();
+        renderTargetBars();
+      });
+
+      async function calculateAndRender({ delay = 120 } = {}) {
+        const currentValues = assets.map((asset) => readPositiveNumber(asset.id));
+        const cash = readPositiveNumber("cash");
+        resultPanel.classList.remove("result-enter-active");
+
+        try {
+          await applyAiAssistTargetsIfNeeded(currentValues);
+        } catch (error) {
+          console.warn(`智能调仓暂不可用：${error.message}`);
+        }
+
+        const results =
+          mode === "smart"
+            ? calculateSmartBuy(currentValues, cash)
+            : calculateFullRebalance(currentValues, cash);
+
+        await new Promise((resolve) => {
+          window.setTimeout(() => {
+            renderResults(results, currentValues, cash);
+            resolve();
+          }, delay);
+        });
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await calculateAndRender();
+      });
+
+      setStrategy("balanced");
+      setMode("smart");
+      updateAiConfigSummary();
+      void restoreVibeResearch();
+      loadCandles();
+      calculateAndRender({ delay: 0 });
+      runBacktest();
+    </script>
+  </body>
+</html>
